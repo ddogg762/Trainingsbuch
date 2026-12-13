@@ -55,6 +55,7 @@ button{font:600 15px Manrope,sans-serif;min-height:44px;padding:9px 16px;border-
 button:active{transform:scale(.97)}
 .pri{background:var(--acc);border-color:transparent;color:var(--accInk);box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent)}
 .sec{background:var(--sec);border-color:transparent;color:var(--secInk)}
+#newEx,#plNew{background:var(--hlBg,var(--acc));color:var(--hlInk,var(--accInk));box-shadow:0 4px 14px color-mix(in srgb,var(--hlBg,var(--acc)) 35%,transparent)}
 .big{width:100%;font-family:"Barlow Condensed",sans-serif;font-size:24px;min-height:56px;border-radius:16px}
 .danger{color:var(--danger)}
 .armed{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff!important}
@@ -74,7 +75,7 @@ button:active{transform:scale(.97)}
 .stat{padding:8px 12px;border-radius:14px;background:var(--statBg);color:var(--statInk);border-left:4px solid var(--acc)}
 .stat b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
 .stat span{font-size:13px;color:var(--statMute)}
-.pr{display:inline-block;font:700 11px/1 Manrope,sans-serif;padding:3px 6px;border-radius:6px;background:var(--sheen);color:var(--shInk);vertical-align:2px;margin-left:6px}
+.pr{display:inline-block;font:700 11px/1 Manrope,sans-serif;padding:3px 6px;border-radius:6px;background:var(--prBg,var(--sheen));color:var(--prInk,var(--shInk));vertical-align:2px;margin-left:6px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent)}
 .ico2{display:flex;gap:4px;flex:none}
 .ico2 span{width:34px;height:34px;border-radius:10px;background:var(--tint);display:grid;place-items:center;color:var(--accTx)}
@@ -303,7 +304,7 @@ nav button[aria-current=true]{background:var(--sheen);color:var(--shInk);transfo
 .cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-bottom:12px}
 details summary{cursor:pointer;font-weight:700;padding:10px 0}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:20;max-width:90vw;animation:fade .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.toast.rec{background:var(--sheen);color:var(--shInk);font-weight:800;font-size:17px}
+.toast.rec{background:var(--prBg,var(--sheen));color:var(--prInk,var(--shInk));font-weight:800;font-size:17px}
 </style>
 <button class="pill" id="pill" hidden></button>
 
@@ -435,7 +436,7 @@ newPlan:'+ Neuer Plan',planEd:'Plan',planName:'Name des Plans',planPh:'z. B. Pus
 profile:'Profil',noVals:'Noch keine Werte. Trag unten deine erste Messung ein.',body:'Körper',metric:'Wert',bodyAdd:'Messung eintragen',bodyEmpty0:'Trag im Profil deine erste Messung ein.',bwt:'Körpergewicht',chest:'Brust',waist:'Taille',hips:'Hüfte',arm:'Oberarm',thigh:'Oberschenkel',
 G:{shoulders:'Schultern',chest:'Brust',back:'Rücken',arms:'Arme',core:'Bauch',legs:'Beine',cardio:'Cardio',other:'Sonstiges'},K:{machine:'Gerät',barbell:'Langhantel',dumbbell:'Kurzhantel',cable:'Kabelzug',bodyweight:'Eigengewicht',cardio:'Cardio'},
 M:{weight:'Mit Gewicht',time:'Nach Zeit',body:'Körpergewicht'},MT:{kg:'Gewicht',reps:'Wdh.',sets:'Sätze',sec:'Dauer',extra:'Extragewicht'},
-F:{navy:'Navy & Gold',race:'Rennrot',teal:'Petrol & Türkis',neon:'Neon & Schwarz',ocean:'Meerblau'}},
+F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon'}},
 en:{title:'Training Log',stamp:'Check-in',cal:'Calendar',plans:'Plans',ex:'Exercises',prog:'Progress',settings:'Settings',language:'Language',close:'Close',
 L:['In','Start','End','Out'],B:['I’m at the gym','Start training','End training','Leave gym'],undo:'Undo last stamp',finish:'Finish visit now',discard:'Discard visit?',delq:'Delete?',
 notIn:'Not at the gym',inNoTr:'At the gym, training not started',trSince:'Training since',trDone:'Done, still at the gym',today:'Trained today',wellDone:'Well done!',trained:'trained',visitSaved:'Visit saved',corrected:'Saved',needTimes:'Please enter training start and end',needVal:'Please enter at least one value',
@@ -453,7 +454,7 @@ newPlan:'+ New plan',planEd:'Plan',planName:'Plan name',planPh:'e.g. Push',color
 profile:'Profile',noVals:'No values yet. Add your first measurement below.',body:'Body',metric:'Measure',bodyAdd:'Add a measurement',bodyEmpty0:'Add your first measurement in your profile.',bwt:'Body weight',chest:'Chest',waist:'Waist',hips:'Hips',arm:'Upper arm',thigh:'Thigh',
 G:{shoulders:'Shoulders',chest:'Chest',back:'Back',arms:'Arms',core:'Core',legs:'Legs',cardio:'Cardio',other:'Other'},K:{machine:'Machine',barbell:'Barbell',dumbbell:'Dumbbell',cable:'Cable',bodyweight:'Bodyweight',cardio:'Cardio'},
 M:{weight:'With weight',time:'By time',body:'Bodyweight'},MT:{kg:'Weight',reps:'Reps',sets:'Sets',sec:'Duration',extra:'Extra weight'},
-F:{navy:'Navy & gold',race:'Racing red',teal:'Petrol & turquoise',neon:'Neon & black',ocean:'Ocean blue'}},
+F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon'}},
 es:{title:'Diario de entreno',stamp:'Fichar',cal:'Calendario',plans:'Planes',ex:'Ejercicios',prog:'Progreso',settings:'Ajustes',language:'Idioma',close:'Cerrar',
 L:['Entrada','Inicio','Fin','Salida'],B:['Estoy en el gym','Empezar entreno','Terminar entreno','Salir del gym'],undo:'Deshacer último fichaje',finish:'Cerrar visita ahora',discard:'¿Descartar visita?',delq:'¿Borrar?',
 notIn:'No estás en el gym',inNoTr:'En el gym, sin empezar',trSince:'Entrenando desde',trDone:'Entreno hecho, aún en el gym',today:'Entrenado hoy',wellDone:'¡Bien hecho!',trained:'entrenado',visitSaved:'Visita guardada',corrected:'Guardado',needTimes:'Indica inicio y fin del entreno',needVal:'Indica al menos un valor',
@@ -471,7 +472,7 @@ newPlan:'+ Nuevo plan',planEd:'Plan',planName:'Nombre del plan',planPh:'p. ej. E
 profile:'Perfil',noVals:'Aún no hay valores. Añade tu primera medición abajo.',body:'Cuerpo',metric:'Medida',bodyAdd:'Añadir medición',bodyEmpty0:'Añade tu primera medición en el perfil.',bwt:'Peso corporal',chest:'Pecho',waist:'Cintura',hips:'Cadera',arm:'Brazo',thigh:'Muslo',
 G:{shoulders:'Hombros',chest:'Pecho',back:'Espalda',arms:'Brazos',core:'Abdomen',legs:'Piernas',cardio:'Cardio',other:'Otros'},K:{machine:'Máquina',barbell:'Barra',dumbbell:'Mancuerna',cable:'Polea',bodyweight:'Peso corporal',cardio:'Cardio'},
 M:{weight:'Con peso',time:'Por tiempo',body:'Peso corporal'},MT:{kg:'Peso',reps:'Reps',sets:'Series',sec:'Duración',extra:'Peso extra'},
-F:{navy:'Navy y oro',race:'Rojo carreras',teal:'Petróleo y turquesa',neon:'Neón y negro',ocean:'Azul mar'}}};
+F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon'}}};
 let lang=ls.get('lang')||'de';if(!T[lang])lang='de';
 const t=k=>T[lang][k]??T.de[k]??k;
 const LOC={de:'de-DE',en:'en-GB',es:'es-ES'};const loc=()=>LOC[lang];
@@ -524,14 +525,14 @@ teal:{light:{bg:'#f4f9f9',bg2:'#d9efec',ink:'#0e3b43',mute:'#4f6f74',acc:'#ffd23
  dark:{bg:'#072328',bg2:'#0e3d44',ink:'#d3e6e4',mute:'#86a8aa',acc:'#d8b93a',accTx:'#e0c55a',accInk:'#072328',shA:'#c9a92c',shB:'#e9d67c',shInk:'#072328',tint:'#0d3036',sec:'#178a80',secInk:'#e8f4f2',line:'#123a40',card:'#0b2c32',statBg:'#0f4444',statInk:'#d3e6e4',statMute:'#86a8aa',cBg:'#0a2b31',cInk:'#d3e6e4',cMute:'#86a8aa',cLine:'#143f45',cTint:'#0f3439',con:'radial-gradient(120% 90% at 50% 0%,#0f4048 0%,#072328 70%)',nav:'rgba(8,40,46,.75)',navInk:'#d3e6e4',danger:'#ff8a80',ok:'#5fbf87'}},
 neon:{light:{bg:'#fbf8e1',bg2:'#f1ecb8',ink:'#111111',mute:'#5f5c48',acc:'#e1fa1c',accTx:'#111111',accInk:'#111111',shA:'#c8e600',shB:'#f2ff7a',shInk:'#111111',tint:'#f1f0c8',sec:'#111111',secInk:'#e8ff2a',line:'#e6e1bd',card:'#f4f0d2',statBg:'#111111',statInk:'#f4f2dc',statMute:'#b7b49a',cBg:'#161616',cInk:'#f4f2dc',cMute:'#a19f8a',cLine:'#2c2c2c',cTint:'#1f1f1f',con:'linear-gradient(180deg,#1b1b1b,#0c0c0c)',nav:'rgba(12,12,12,.82)',navInk:'#f4f2dc',danger:'#b3261e',ok:'#1e8e3e'},
  dark:{bg:'#0d0d0b',bg2:'#23240f',ink:'#e6e4cf',mute:'#9a9884',acc:'#c3d81f',accTx:'#cfe23a',accInk:'#0d0d0b',shA:'#b2c614',shB:'#e3f27a',shInk:'#0d0d0b',tint:'#1c1d12',sec:'#3a3b2e',secInk:'#e6e4cf',line:'#26261e',card:'#161612',statBg:'#1d1e16',statInk:'#e6e4cf',statMute:'#9a9884',cBg:'#0a0a08',cInk:'#e6e4cf',cMute:'#9a9884',cLine:'#26261e',cTint:'#18180f',con:'radial-gradient(120% 90% at 50% 0%,#25260f 0%,#0d0d0b 70%)',nav:'rgba(10,10,8,.78)',navInk:'#e6e4cf',danger:'#ff8a80',ok:'#7cc58f'}},
-ocean:{light:{bg:'#ffffff',bg2:'#ddeeff',ink:'#0b0b0d',mute:'#59606b',acc:'#0067b8',accTx:'#005a9e',accInk:'#ffffff',shA:'#005fa8',shB:'#4aa3ea',shInk:'#ffffff',tint:'#e3f1ff',sec:'#0b0b0d',secInk:'#ffffff',line:'#e2e7ee',card:'#f2f8ff',statBg:'#d6ebff',statInk:'#0b0b0d',statMute:'#46607a',cBg:'#141518',cInk:'#f2f6fb',cMute:'#9aa3ae',cLine:'#2a2d33',cTint:'#1c1f24',con:'linear-gradient(180deg,#1a1b20,#0b0b0d)',nav:'rgba(11,11,13,.8)',navInk:'#ffffff',danger:'#b3261e',ok:'#1e8e3e'},
- dark:{bg:'#08121d',bg2:'#10294a',ink:'#d4e1ee',mute:'#8597ab',acc:'#3d8fd6',accTx:'#5fa6e4',accInk:'#06101a',shA:'#2f7fc4',shB:'#7dbaf0',shInk:'#06101a',tint:'#0f2033',sec:'#24425f',secInk:'#d4e1ee',line:'#15263a',card:'#0d1b2b',statBg:'#122a42',statInk:'#d4e1ee',statMute:'#8597ab',cBg:'#0a1624',cInk:'#d4e1ee',cMute:'#8597ab',cLine:'#17293d',cTint:'#0f1f31',con:'radial-gradient(120% 90% at 50% 0%,#12304e 0%,#08121d 70%)',nav:'rgba(9,20,32,.75)',navInk:'#d4e1ee',danger:'#ff8a80',ok:'#5fbf87'}}};
+ocean:{light:{bg:'#ffffff',bg2:'#ddeeff',ink:'#0b0b0d',mute:'#59606b',acc:'#0067b8',accTx:'#005a9e',accInk:'#ffffff',shA:'#005fa8',shB:'#4aa3ea',shInk:'#ffffff',tint:'#e3f1ff',sec:'#0b0b0d',secInk:'#ffffff',line:'#e2e7ee',card:'#f2f8ff',statBg:'#d6ebff',statInk:'#0b0b0d',statMute:'#46607a',cBg:'#141518',cInk:'#f2f6fb',cMute:'#9aa3ae',cLine:'#2a2d33',cTint:'#1c1f24',con:'linear-gradient(180deg,#1a1b20,#0b0b0d)',nav:'rgba(11,11,13,.8)',navInk:'#ffffff',danger:'#b3261e',ok:'#1e8e3e',prBg:'#ff6f61',prInk:'#ffffff',hlBg:'#ff6f61',hlInk:'#ffffff'},
+ dark:{bg:'#08121d',bg2:'#10294a',ink:'#d4e1ee',mute:'#8597ab',acc:'#3d8fd6',accTx:'#5fa6e4',accInk:'#06101a',shA:'#2f7fc4',shB:'#7dbaf0',shInk:'#06101a',tint:'#0f2033',sec:'#24425f',secInk:'#d4e1ee',line:'#15263a',card:'#0d1b2b',statBg:'#122a42',statInk:'#d4e1ee',statMute:'#8597ab',cBg:'#0a1624',cInk:'#d4e1ee',cMute:'#8597ab',cLine:'#17293d',cTint:'#0f1f31',con:'radial-gradient(120% 90% at 50% 0%,#12304e 0%,#08121d 70%)',nav:'rgba(9,20,32,.75)',navInk:'#d4e1ee',danger:'#ff8a80',ok:'#5fbf87',prBg:'#ef7a6d',prInk:'#08121d',hlBg:'#ef7a6d',hlInk:'#08121d'}}};
 const OLDFAM={race:'race',navy:'navy',toxic:'teal',sand:'neon',beige:'neon',petrol:'navy',graphite:'navy',forest:'navy',bordeaux:'race',dark:'navy'};
 let fam=ls.get('fam');if(!FAM[fam])fam=OLDFAM[ls.get('theme')]||'navy';
 let tmode=ls.get('tmode');if(!['auto','light','dark'].includes(tmode))tmode='auto';
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 const isDark=()=>tmode==='dark'||(tmode==='auto'&&!!(mq&&mq.matches));
-function applyTheme(){const th=FAM[fam][isDark()?'dark':'light'],r=document.documentElement;for(const k in th)r.style.setProperty('--'+k,th[k]);r.style.colorScheme=isDark()?'dark':'light';
+function applyTheme(){const th=FAM[fam][isDark()?'dark':'light'],r=document.documentElement;for(const k of['prBg','prInk','hlBg','hlInk'])r.style.removeProperty('--'+k);for(const k in th)r.style.setProperty('--'+k,th[k]);r.style.colorScheme=isDark()?'dark':'light';
   const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=th.bg;renderSettings();if(typeof render==='function'&&booted)render()}
 if(mq){try{mq.addEventListener('change',()=>{if(tmode==='auto')applyTheme()})}catch(e){try{mq.addListener(()=>{if(tmode==='auto')applyTheme()})}catch(x){}}}
 let smode=ls.get('smode')==='2'?2:4;
@@ -600,7 +601,7 @@ function applyLang(){
 
 /* ---------- Einstellungen ---------- */
 function renderSettings(){
-  $('fams').innerHTML=Object.keys(FAM).map(k=>{const L=FAM[k].light,D=FAM[k].dark,half=h=>`<div style="background:${h.con.startsWith('linear')||h.con.startsWith('radial')?h.con:h.bg}"><i style="background:${h.acc}"></i><u style="background:${h.sec}"></u><s style="background:linear-gradient(135deg,${h.shA},${h.shB} 50%,${h.shA})"></s></div>`;
+  $('fams').innerHTML=Object.keys(FAM).map(k=>{const L=FAM[k].light,D=FAM[k].dark,half=h=>`<div style="background:${h.bg}"><i style="background:${h.acc}"></i><u style="background:${h.sec}"></u><s style="background:linear-gradient(135deg,${h.shA},${h.shB} 50%,${h.shA})"></s></div>`;
     return`<button class="fam" data-fam="${k}" aria-pressed="${k===fam}"><div class="p">${half(L)}${half(D)}</div><span>${esc(t('F')[k])}</span></button>`}).join('');
   document.querySelectorAll('#tmode [data-tm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===tmode));
   document.querySelectorAll('#langs [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
