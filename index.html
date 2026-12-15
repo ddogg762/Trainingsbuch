@@ -294,6 +294,12 @@ html.lock,html.lock body{overflow:hidden}
 .sheet>div{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);width:100%;max-width:720px;max-height:92svh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:16px max(5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .25s ease-out;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .hero{aspect-ratio:16/8;border-radius:18px;overflow:hidden;background:var(--tint);margin-bottom:12px;position:relative;color:var(--accTx)}
 .hero img{width:100%;height:100%;object-fit:cover}
+.hero.flat{aspect-ratio:auto;min-height:0}
+.hero.flat .nm{position:relative;padding:16px 14px 16px 26px}
+.heroic{display:flex;gap:10px;margin:-2px 0 12px}
+.heroic span{width:64px;height:64px;border-radius:16px;background:var(--tint);color:var(--accTx);display:grid;place-items:center}
+.heroic .gi{width:50px;height:50px}.heroic svg{width:40px;height:40px}
+.ex .ph .gi{width:40px;height:40px}
 .hero .ic{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:30%;opacity:.9}
 .hero .nm{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 14px 24px;font:700 clamp(28px,8vw,42px)/1 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
 .hero .nm small{display:block;font:600 13px Manrope,sans-serif;font-style:normal;text-transform:none;color:var(--mute);margin-top:6px}
@@ -325,7 +331,11 @@ html.lock,html.lock body{overflow:hidden}
 .fam[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink)}
 .switch span{font-weight:500}
-.switch input{width:52px;height:30px;min-height:0;accent-color:var(--acc)}
+.switch input{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:28px;min-height:0;margin:0;padding:0;border:0;border-radius:14px;background:color-mix(in srgb,var(--mute) 35%,transparent);position:relative;cursor:pointer;transition:background .2s}
+.switch input::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.switch input:checked{background:var(--acc)}
+.switch input:checked::before{transform:translateX(18px)}
+.switch input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .days7 button{padding:6px 0;min-height:40px;font-size:14px}
 .days7 button[aria-pressed=true],.pick[aria-pressed=true]{background:var(--sec);color:var(--secInk);border-color:transparent}
@@ -350,6 +360,7 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div class="sheet" id="sheet" hidden><div>
   <div class="toprow" style="margin-top:0"><span></span><button id="sClose" data-t="close"></button></div>
   <div class="hero" id="sHero"></div>
+  <div class="heroic" id="sIcons"></div>
   <form class="panel" id="logForm">
     <div class="row" id="logFields"></div>
     <button class="pri" type="submit" id="lSave" data-t="log"></button>
@@ -854,7 +865,7 @@ function sorted(sortKey,filter,rev){
   const f={name:byName,group:(a,b)=>GROUPS.indexOf(groupOf(a.e))-GROUPS.indexOf(groupOf(b.e))||byName(a,b),recent:(a,b)=>b.last.localeCompare(a.last)||byName(a,b),max:(a,b)=>b.max-a.max||byName(a,b),gain:(a,b)=>b.gain-a.gain||byName(a,b)}[sortKey]||byName;
   ex.sort(f);return rev?ex.reverse():ex}
 function exCard(e){const lg=logsOf(e.id),l=lg[0],src=imgSrc(e),m=primOf(e),isPR=l&&lg.length>1&&mval(l,m)!=null&&mval(l,m)>=bestOf(e.id,m);
-  return`<button class="ex" data-ex="${esc(e.id)}"><div class="ph">${src?`<img src="${esc(src)}" alt="">`:ICON[kindOf(e)]}</div><div><strong>${esc(nameOf(e))}</strong><span class="g">${esc(t('G')[groupOf(e)])}</span><span class="w">${l?esc(fmtLog(l,measOf(e)))+' · '+esc(dShort(l.date)):'–'}${isPR?'<span class="pr">PR</span>':''}</span></div></button>`}
+  return`<button class="ex" data-ex="${esc(e.id)}"><div class="ph">${src?`<img src="${esc(src)}" alt="">`:(GICON[targetOf(e)]||GICON[groupOf(e)])}</div><div><strong>${esc(nameOf(e))}</strong><span class="g">${esc(t('G')[groupOf(e)])}</span><span class="w">${l?esc(fmtLog(l,measOf(e)))+' · '+esc(dShort(l.date)):'–'}${isPR?'<span class="pr">PR</span>':''}</span></div></button>`}
 function renderUeb(){
   $('exCount').textContent=S.exercises.length+' '+t('exN');
   const sk=$('exSort').value||'name',fl=$('exFilter').value,rv=$('exRev').getAttribute('aria-pressed')==='true',list=sorted(sk,fl,rv);
@@ -891,7 +902,8 @@ function renderSheet(){
   const e=S.exercises.find(x=>x.id===openEx);if(!e){closeSheet();return}
   const ms=measOf(e),src=imgSrc(e),sub=esc(t('G')[groupOf(e)])+' · '+esc(t('K')[kindOf(e)])+' · '+esc(t('M')[ms]);
   $('sHero').className='hero'+(src?' photo':'');
-  $('sHero').innerHTML=(src?`<img src="${esc(src)}" alt="">`:`<div class="ic">${ICON[kindOf(e)]}</div>`)+`<div class="nm">${esc(nameOf(e))}<small>${sub}</small></div>`;
+  $('sHero').className='hero'+(src?' photo':' flat');$('sHero').innerHTML=(src?`<img src="${esc(src)}" alt="">`:'')+`<div class="nm">${esc(nameOf(e))}<small>${sub}</small></div>`;
+  $('sIcons').innerHTML=`<span title="${esc(t('G')[groupOf(e)])}">${GICON[targetOf(e)]||GICON[groupOf(e)]}</span><span title="${esc(t('K')[kindOf(e)])}">${ICON[kindOf(e)]}</span>`;
   if(!METRICS[ms].includes(sMetric))sMetric=METRICS[ms][0];
   $('sTog').style.setProperty('--n',METRICS[ms].length);$('sTog').innerHTML=togHtml(ms,sMetric);
   const lg=logsOf(e.id),pm=METRICS[ms][0],best=lg.reduce((x,l)=>{const v=mval(l,pm);return v==null?x:Math.max(x,v)},-1);
@@ -1126,6 +1138,19 @@ function swapFrom(newId){let any=false;for(const[id,close,reopen]of LAYERS){if(i
 for(const[btn,id]of[['sClose','sheet'],['vClose','vSheet'],['runClose','runSheet'],['profClose','profSheet'],['setClose','settings'],['trashClose','trashSheet'],['plClose','pSheet'],['plCancel','pSheet']])$(btn).addEventListener('click',()=>afterClose(id));
 for(const id of['sheet','vSheet','runSheet','profSheet','settings','pSheet','trashSheet'])$(id).addEventListener('click',e=>{if(e.target.id===id)afterClose(id)});
 $('plForm').addEventListener('submit',()=>setTimeout(()=>{if($('pSheet').hidden)afterClose('pSheet')},0));
+/* Fenster nach unten wegziehen (nur wenn ganz oben) */
+{const CLOSE={sheet:'sClose',vSheet:'vClose',runSheet:'runClose',profSheet:'profClose',settings:'setClose',pSheet:'plClose',trashSheet:'trashClose'};
+ let d=null;
+ document.addEventListener('touchstart',e=>{d=null;if(e.touches.length!==1)return;const sh=e.target.closest('.sheet');if(!sh||!CLOSE[sh.id])return;const box=sh.firstElementChild;
+   if(!box.contains(e.target)||box.scrollTop>0||e.target.closest('input,textarea,select,.menu,.bars,canvas,svg.chart'))return;d={sh,box,y:e.touches[0].clientY,x:e.touches[0].clientX,t:Date.now(),dy:0,on:false}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!d)return;const p=e.touches[0],dy=p.clientY-d.y,dx=p.clientX-d.x;
+   if(!d.on){if(Math.abs(dx)>Math.abs(dy)||dy<8||d.box.scrollTop>0){if(dy<0||Math.abs(dx)>12)d=null;return}d.on=true;d.box.style.transition='none'}
+   e.preventDefault();d.dy=Math.max(0,dy);d.box.style.transform=`translateY(${d.dy}px)`},{passive:false});
+ document.addEventListener('touchend',()=>{if(!d||!d.on){d=null;return}const s0=d;d=null;const fast=s0.dy>60&&Date.now()-s0.t<300;
+   if(s0.dy>120||fast){s0.box.style.transition='transform .2s ease-in';s0.box.style.transform='translateY(100vh)';
+     setTimeout(()=>{s0.box.style.transition='none';s0.box.style.transform='';$(CLOSE[s0.sh.id]).click()},190)}
+   else{s0.box.style.transition='transform .2s ease-out';s0.box.style.transform='';setTimeout(()=>{s0.box.style.transition=''},220)}},{passive:true});
+ document.addEventListener('touchcancel',()=>{if(d&&d.on){d.box.style.transform=''}d=null},{passive:true})}
 /* Zurück-Taste (Android) */
 const SHEETS=[['trashSheet',()=>{$('trashSheet').hidden=true}],['settings',()=>{$('settings').hidden=true}],['profSheet',()=>{$('profSheet').hidden=true}],['pSheet',()=>closePlanEd()],['runSheet',()=>{$('runSheet').hidden=true;runId=null}],['vSheet',()=>{$('vSheet').hidden=true;openV=null}],['sheet',()=>closeSheet()]];
 let exitAt=0;
@@ -1142,7 +1167,7 @@ if(!window.claude&&window.history&&history.pushState){
   /* Chrome überspringt Verlaufseinträge, die ohne Antippen angelegt wurden. Darum Einträge nur beim Antippen anlegen. */
   let hpos=0,exiting=0;
   try{history.replaceState({tb:'root',i:0},'')}catch(e){}
-  document.addEventListener('click',()=>{if(hpos<5){hpos++;try{history.pushState({tb:'g',i:hpos},'')}catch(e){hpos--}}},true);
+  document.addEventListener('click',e=>{if(!e.isTrusted)return;if(hpos<30){hpos++;try{history.pushState({tb:'g',i:hpos},'')}catch(e){hpos--}}},true);
   addEventListener('popstate',e=>{const i=(e.state&&e.state.i)||0;hpos=i;
     if(exiting&&Date.now()-exiting<1500){if(i>0)history.go(-i);else history.back();return}
     exiting=0;if(backStep())return;
