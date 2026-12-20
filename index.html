@@ -148,7 +148,7 @@ button:active{transform:scale(.97)}
   <div class="hbar"><i id="hbarFill"></i></div><div class="hlab"><span>0</span><span>45 min</span><span>90 min</span></div>
   <div class="stamps" id="stamps"></div>
   <button class="big pri glow" id="go"></button>
-  <div class="minor"><button class="x" id="undo" data-t="undo" hidden></button><button class="x" id="finish" data-t="finish" hidden></button><button class="x" id="noteBtn" data-t="note" hidden></button></div>
+  <div class="minor"><button class="x" id="undo" data-t="undo" hidden></button><button class="x" id="noteBtn" data-t="note" hidden></button></div>
  </div>
   <div class="stats" id="todayStats"></div>
   <h2 data-t="addVisit"></h2>
@@ -262,15 +262,29 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-family:Manr
 .photobtn .pth{width:32px;height:32px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--tint);color:var(--accTx);overflow:hidden}
 .photobtn .pth svg{width:20px;height:20px}.photobtn .pth img{width:100%;height:100%;object-fit:cover}
 .photobtn span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pdock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(320px,calc(100vw - 32px))}
-#pdMain{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;height:34px;padding:0 16px;border-radius:17px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px/1 Manrope,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+#pdock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;width:calc(100vw - 24px);max-width:560px;pointer-events:none}
+#pdock>*{pointer-events:auto}
+#pdMain{position:relative;overflow:hidden;display:block;min-height:36px;height:36px;width:118px;padding:0;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px/1 Manrope,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.16);transition:width .35s ease}
+#pdMain.run{width:100%;border-color:color-mix(in srgb,var(--sig) 60%,var(--line))}
+#pdMain.over{color:var(--sig);border-color:var(--sig);width:150px}
+#pdMain i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sig);transition:width .5s linear}
+#pdMain .ov{transition:clip-path .5s linear}
+#pdMain .lay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+#pdMain.run .lay{justify-content:space-between}
+#pdMain .pl{display:flex;align-items:center;gap:7px}
 #pdMain svg{width:16px;height:16px}
-#pdMain i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--acc) 22%,transparent);z-index:0}
-#pdMain svg,#pdMain span{position:relative;z-index:1}
-#pdMain.run{border-color:var(--acc)}#pdMain.over{color:var(--sig);border-color:var(--sig)}
-#pdOpts{display:flex;gap:6px;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#pdMain .ptm{font-variant-numeric:tabular-nums;font-size:15px}
+#pdMain .ov{color:var(--sigInk);clip-path:inset(0 100% 0 0)}
+#pdMain:not(.run) .ptm,#pdMain:not(.run) .ov{display:none}
+body.dock{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+#pdOpts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:100%}
 #pdOpts button{min-height:34px;height:34px;padding:0 12px;border-radius:12px;font-size:14px}
-#pdOpts .stp{color:var(--danger)}
+#pdOpts .stp{color:var(--danger)}#pdOpts .own{color:var(--accTx)}
+#pdOpts form{display:flex;gap:6px;width:100%;margin:0}
+#pdOpts input{flex:1;min-height:34px;height:34px;padding:0 10px;font-size:15px;text-align:center}
+.colon{position:relative;display:block}
+.colon::after{content:":";position:absolute;right:-7px;bottom:10px;font-weight:800;font-size:18px;color:var(--mute);pointer-events:none}
+.row .colon::after{right:-8px;bottom:12px}
 .glow{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent),0 0 18px 2px color-mix(in srgb,var(--acc) 42%,transparent),0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent)}
 .bars{display:flex;align-items:flex-end;gap:5px;height:170px;padding-top:22px}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;gap:4px}
@@ -359,7 +373,7 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
 .toast.rec{background:var(--sig);color:var(--sigInk);font-weight:800;font-size:17px}
 </style>
 <button class="pill" id="pill" hidden></button>
-<div id="pdock" hidden><div id="pdOpts" hidden></div><button id="pdMain" type="button"><i id="pdFill"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span id="pdTxt"></span></button></div>
+<div id="pdock" hidden><div id="pdOpts" hidden></div><button id="pdMain" type="button"><i id="pdFill"></i><span class="lay"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="pdT"></span></span><span class="ptm pdR"></span></span><span class="lay ov" id="pdOv"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="pdT"></span></span><span class="ptm pdR"></span></span></button></div>
 
 <nav id="nav">
   <button data-v="kal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
@@ -498,7 +512,7 @@ trainedPlans:'Trainierte Pläne',trash:'Papierkorb',bodyL:'Körperdaten',m4a:'4 
 noVisits:'Noch keine Besuche. Drück auf den Stempel-Knopf, sobald du reinkommst.',visitsWeek:'Besuche diese Woche',timeWeek:'Trainingszeit diese Woche',daysMonth:'Trainingstage im Monat',totalTime:'Gesamtzeit',avgTd:'Ø pro Trainingstag',nothingDay:'An diesem Tag nichts eingetragen.',deletedEx:'Gelöschte Übung',
 sets:'Sätze',reps:'Wdh.',setsL:'Sätze',repsL:'Wiederholungen',new:'+ Neu',name:'Name',namePh:'Tippen für Vorschläge, z. B. Bank…',group:'Muskelgruppe',kind:'Art',measure:'Messart',photo:'Foto (optional)',photoPick:'Foto wählen',photoChg:'Foto ändern',newExT:'Neue Übung',saveEx:'Übung speichern',saving:'Speichert …',noEx:'Noch keine Übungen. Leg mit „+ Neu“ dein erstes Gerät an, gern mit Foto.',noMatch:'Keine Übungen in dieser Gruppe.',
 sort:'Sortieren',all:'Alle',sName:'Name A–Z',sGroup:'Muskelgruppe',sRecent:'Zuletzt trainiert',sMax:'Bester Wert',sGain:'Größter Zuwachs',weight:'Gewicht (kg)',extraL:'Extragewicht (kg)',durMin:'Minuten',durSec:'Sekunden',log:'Eintragen',saveFix:'Korrektur speichern',logged:'Eingetragen',history:'Verlauf',noLog:'Noch nichts eingetragen.',changePhoto:'Foto ändern',delEx:'Übung löschen',delExQ:'Wirklich löschen?',editEx:'Übung bearbeiten',
-pause:'Pausen-Timer',pauseOver:'Pause vorbei, weiter geht’s!',stop:'Stopp',pauseL:'Pause',chart0:'Trag etwas ein, dann wächst hier dein Verlauf.',chart1:'Ab dem zweiten Eintrag siehst du hier deine Kurve.',curve:'Verlauf',bestDay:'bester Wert pro Tag',firstE:'Erster Eintrag',lastE:'Letzter Eintrag',weekTime:'Trainingszeit pro Woche (Minuten)',allEx:'Alle Übungen',
+pause:'Pausen-Timer',pauseOver:'Zeit ist um!',stop:'Stopp',pauseL:'Timer',ownT:'Eigene',ownPh:'z. B. 0:50',chart0:'Trag etwas ein, dann wächst hier dein Verlauf.',chart1:'Ab dem zweiten Eintrag siehst du hier deine Kurve.',curve:'Verlauf',bestDay:'bester Wert pro Tag',firstE:'Erster Eintrag',lastE:'Letzter Eintrag',weekTime:'Trainingszeit pro Woche (Minuten)',allEx:'Alle Übungen',
 daysTotal:'Trainingstage gesamt',timeTotal:'Trainingszeit gesamt',avgTr:'Ø pro Training',exN:'Übungen',noEntries:'Noch keine Einträge',localOnly:'Gespeichert nur auf diesem Gerät.',loading:'Daten werden noch geladen … prüfe deine Verbindung.',offline:'Verbindung zum Speicher unterbrochen. Lade die Seite später neu.',
 saveFail:'Speichern fehlgeschlagen',delFail:'Löschen fehlgeschlagen',photoFail:'Foto konnte nicht gelesen werden',full:'Speicher auf dem Gerät ist voll',hr:'Std',min:'Min',noneYet:'Noch keine Übungen',timeAxis:'Zeit',
 bkNow:'Jetzt sichern',bkNever:'Noch keine Datensicherung',bkDays:'Letzte Sicherung vor {n} Tagen',addTraining:'Training nachtragen',tapAgain:'Nochmal tippen öffnet den Trainingstag',exitHint:'Nochmal drücken zum Beenden',height:'Körpergröße (cm)',bmi:'BMI',needHeight:'Trag im Profil deine Körpergröße ein, dann wird der BMI berechnet.',record:'Neuer Rekord!',note:'Notiz',notePh:'Wie lief das Training?',trSwitch:'Vorgeschlagene Übungen mitübersetzen',stampMode:'Stempeln',mode4:'4 Stempel (mit Rein & Raus)',mode2:'2 Stempel (nur Training)',clockStyle:'Uhr beim Stempeln',clockRing:'Kreis',clockBar:'Balken',
@@ -508,7 +522,7 @@ newPlan:'+ Neuer Plan',planEd:'Plan',planName:'Name des Plans',planPh:'z. B. Pus
 profile:'Profil',noVals:'Noch keine Werte. Trag unten deine erste Messung ein.',body:'Körper',metric:'Wert',bodyAdd:'Messung eintragen',bodyEmpty0:'Trag im Profil deine erste Messung ein.',bwt:'Körpergewicht',chest:'Brust',waist:'Taille',hips:'Hüfte',arm:'Oberarm',thigh:'Oberschenkel',
 G:{shoulders:'Schultern',chest:'Brust',back:'Rücken',arms:'Arme',core:'Bauch',legs:'Beine',cardio:'Cardio',other:'Sonstiges'},K:{machine:'Gerät',barbell:'Langhantel',dumbbell:'Kurzhantel',cable:'Kabelzug',bodyweight:'Eigengewicht',cardio:'Cardio'},
 M:{weight:'Mit Gewicht',time:'Nach Zeit',body:'Körpergewicht'},MT:{kg:'Gewicht',reps:'Wdh.',sets:'Sätze',sec:'Dauer',extra:'Extragew.'},
-F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon'}},
+F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon',hermes:'Hermes'}},
 en:{title:'Ferox',stamp:'Check-in',cal:'Calendar',plans:'Plans',ex:'Exercises',prog:'Progress',settings:'Settings',language:'Language',close:'Close',
 L:['In','Start','End','Out'],B:['I’m at the gym','Start training','End training','Leave gym'],undo:'Undo last stamp',finish:'Finish visit now',discard:'Discard visit?',delq:'Delete?',
 notIn:'Not at the gym',inNoTr:'At the gym, training not started',trSince:'Training since',trDone:'Done, still at the gym',today:'Trained today',wellDone:'Well done!',trained:'trained',visitSaved:'Visit saved',corrected:'Saved',needTimes:'Please enter training start and end',needVal:'Please enter at least one value',
@@ -516,7 +530,7 @@ trainedPlans:'Plans trained',trash:'Bin',bodyL:'Body data',m4a:'4 stamps',m4b:'w
 noVisits:'No visits yet. Tap the check-in button when you arrive.',visitsWeek:'Visits this week',timeWeek:'Training time this week',daysMonth:'Training days this month',totalTime:'Total time',avgTd:'Ø per training day',nothingDay:'Nothing logged on this day.',deletedEx:'Deleted exercise',
 sets:'sets',reps:'reps',setsL:'Sets',repsL:'Reps',new:'+ New',name:'Name',namePh:'Type for suggestions, e.g. Bench…',group:'Muscle group',kind:'Type',measure:'Measured by',photo:'Photo (optional)',photoPick:'Choose photo',photoChg:'Change photo',newExT:'New exercise',saveEx:'Save exercise',saving:'Saving …',noEx:'No exercises yet. Add your first one with “+ New”, photo optional.',noMatch:'No exercises in this group.',
 sort:'Sort',all:'All',sName:'Name A–Z',sGroup:'Muscle group',sRecent:'Recently trained',sMax:'Best value',sGain:'Biggest gain',weight:'Weight (kg)',extraL:'Extra weight (kg)',durMin:'Minutes',durSec:'Seconds',log:'Log',saveFix:'Save changes',logged:'Logged',history:'History',noLog:'Nothing logged yet.',changePhoto:'Change photo',delEx:'Delete exercise',delExQ:'Really delete?',editEx:'Edit exercise',
-pause:'Rest timer',pauseOver:'Rest over, let’s go!',stop:'Stop',pauseL:'Rest',chart0:'Log something and your curve grows here.',chart1:'Your curve appears from the second entry.',curve:'Progress curve',bestDay:'best value per day',firstE:'First entry',lastE:'Last entry',weekTime:'Training time per week (minutes)',allEx:'All exercises',
+pause:'Rest timer',pauseOver:'Time’s up!',stop:'Stop',pauseL:'Timer',ownT:'Custom',ownPh:'e.g. 0:50',chart0:'Log something and your curve grows here.',chart1:'Your curve appears from the second entry.',curve:'Progress curve',bestDay:'best value per day',firstE:'First entry',lastE:'Last entry',weekTime:'Training time per week (minutes)',allEx:'All exercises',
 daysTotal:'Training days total',timeTotal:'Training time total',avgTr:'Ø per session',exN:'exercises',noEntries:'No entries yet',localOnly:'Saved on this device only.',loading:'Still loading data … check your connection.',offline:'Connection lost. Reload later.',
 saveFail:'Saving failed',delFail:'Deleting failed',photoFail:'Couldn’t read the photo',full:'Device storage is full',hr:'h',min:'min',noneYet:'No exercises yet',timeAxis:'Time',
 bkNow:'Back up now',bkNever:'No backup yet',bkDays:'Last backup {n} days ago',addTraining:'Add a session',tapAgain:'Tap again to open the training day',exitHint:'Press again to exit',height:'Height (cm)',bmi:'BMI',needHeight:'Add your height in your profile to calculate your BMI.',record:'New record!',note:'Note',notePh:'How did the session go?',trSwitch:'Translate suggested exercises',stampMode:'Check-in',mode4:'4 stamps (with in & out)',mode2:'2 stamps (training only)',clockStyle:'Check-in clock',clockRing:'Ring',clockBar:'Bar',
@@ -526,7 +540,7 @@ newPlan:'+ New plan',planEd:'Plan',planName:'Plan name',planPh:'e.g. Push',color
 profile:'Profile',noVals:'No values yet. Add your first measurement below.',body:'Body',metric:'Measure',bodyAdd:'Add a measurement',bodyEmpty0:'Add your first measurement in your profile.',bwt:'Body weight',chest:'Chest',waist:'Waist',hips:'Hips',arm:'Upper arm',thigh:'Thigh',
 G:{shoulders:'Shoulders',chest:'Chest',back:'Back',arms:'Arms',core:'Core',legs:'Legs',cardio:'Cardio',other:'Other'},K:{machine:'Machine',barbell:'Barbell',dumbbell:'Dumbbell',cable:'Cable',bodyweight:'Bodyweight',cardio:'Cardio'},
 M:{weight:'With weight',time:'By time',body:'Bodyweight'},MT:{kg:'Weight',reps:'Reps',sets:'Sets',sec:'Duration',extra:'Extra wt.'},
-F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon'}},
+F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon',hermes:'Hermes'}},
 es:{title:'Ferox',stamp:'Fichar',cal:'Calendario',plans:'Planes',ex:'Ejercicios',prog:'Progreso',settings:'Ajustes',language:'Idioma',close:'Cerrar',
 L:['Entrada','Inicio','Fin','Salida'],B:['Estoy en el gym','Empezar entreno','Terminar entreno','Salir del gym'],undo:'Deshacer último fichaje',finish:'Cerrar visita ahora',discard:'¿Descartar visita?',delq:'¿Borrar?',
 notIn:'No estás en el gym',inNoTr:'En el gym, sin empezar',trSince:'Entrenando desde',trDone:'Entreno hecho, aún en el gym',today:'Entrenado hoy',wellDone:'¡Bien hecho!',trained:'entrenado',visitSaved:'Visita guardada',corrected:'Guardado',needTimes:'Indica inicio y fin del entreno',needVal:'Indica al menos un valor',
@@ -534,7 +548,7 @@ trainedPlans:'Planes entrenados',trash:'Papelera',bodyL:'Datos corporales',m4a:'
 noVisits:'Aún no hay visitas. Pulsa el botón de fichar al llegar.',visitsWeek:'Visitas esta semana',timeWeek:'Entreno esta semana',daysMonth:'Días de entreno del mes',totalTime:'Tiempo total',avgTd:'Ø por día de entreno',nothingDay:'Nada registrado este día.',deletedEx:'Ejercicio borrado',
 sets:'series',reps:'reps',setsL:'Series',repsL:'Repeticiones',new:'+ Nuevo',name:'Nombre',namePh:'Escribe para ver sugerencias, p. ej. Press…',group:'Grupo muscular',kind:'Tipo',measure:'Medición',photo:'Foto (opcional)',photoPick:'Elegir foto',photoChg:'Cambiar foto',newExT:'Nuevo ejercicio',saveEx:'Guardar ejercicio',saving:'Guardando …',noEx:'Aún no hay ejercicios. Añade el primero con «+ Nuevo».',noMatch:'No hay ejercicios en este grupo.',
 sort:'Ordenar',all:'Todos',sName:'Nombre A–Z',sGroup:'Grupo muscular',sRecent:'Entrenado recientemente',sMax:'Mejor valor',sGain:'Mayor progreso',weight:'Peso (kg)',extraL:'Peso extra (kg)',durMin:'Minutos',durSec:'Segundos',log:'Registrar',saveFix:'Guardar cambios',logged:'Registrado',history:'Historial',noLog:'Aún no hay registros.',changePhoto:'Cambiar foto',delEx:'Borrar ejercicio',delExQ:'¿Borrar de verdad?',editEx:'Editar ejercicio',
-pause:'Temporizador de descanso',pauseOver:'¡Descanso terminado, a por ello!',stop:'Parar',pauseL:'Descanso',chart0:'Registra algo y aquí crecerá tu curva.',chart1:'Tu curva aparece desde el segundo registro.',curve:'Evolución',firstE:'Primer registro',lastE:'Último registro',bestDay:'mejor valor por día',weekTime:'Tiempo de entreno por semana (minutos)',allEx:'Todos los ejercicios',
+pause:'Temporizador de descanso',pauseOver:'¡Tiempo!',stop:'Parar',pauseL:'Timer',ownT:'Propio',ownPh:'p. ej. 0:50',chart0:'Registra algo y aquí crecerá tu curva.',chart1:'Tu curva aparece desde el segundo registro.',curve:'Evolución',firstE:'Primer registro',lastE:'Último registro',bestDay:'mejor valor por día',weekTime:'Tiempo de entreno por semana (minutos)',allEx:'Todos los ejercicios',
 daysTotal:'Días de entreno en total',timeTotal:'Tiempo de entreno total',avgTr:'Ø por sesión',exN:'ejercicios',noEntries:'Aún sin registros',localOnly:'Guardado solo en este dispositivo.',loading:'Cargando datos … revisa tu conexión.',offline:'Conexión perdida. Recarga más tarde.',
 saveFail:'Error al guardar',delFail:'Error al borrar',photoFail:'No se pudo leer la foto',full:'El almacenamiento está lleno',hr:'h',min:'min',noneYet:'Aún no hay ejercicios',timeAxis:'Tiempo',
 bkNow:'Hacer copia',bkNever:'Aún no hay copia de seguridad',bkDays:'Última copia hace {n} días',addTraining:'Añadir entreno',tapAgain:'Toca otra vez para abrir el día',exitHint:'Pulsa otra vez para salir',height:'Altura (cm)',bmi:'IMC',needHeight:'Añade tu altura en el perfil para calcular el IMC.',record:'¡Nuevo récord!',note:'Nota',notePh:'¿Qué tal el entreno?',trSwitch:'Traducir ejercicios sugeridos',stampMode:'Fichar',mode4:'4 fichajes (con entrada y salida)',mode2:'2 fichajes (solo entreno)',clockStyle:'Reloj al fichar',clockRing:'Círculo',clockBar:'Barra',
@@ -544,7 +558,7 @@ newPlan:'+ Nuevo plan',planEd:'Plan',planName:'Nombre del plan',planPh:'p. ej. E
 profile:'Perfil',noVals:'Aún no hay valores. Añade tu primera medición abajo.',body:'Cuerpo',metric:'Medida',bodyAdd:'Añadir medición',bodyEmpty0:'Añade tu primera medición en el perfil.',bwt:'Peso corporal',chest:'Pecho',waist:'Cintura',hips:'Cadera',arm:'Brazo',thigh:'Muslo',
 G:{shoulders:'Hombros',chest:'Pecho',back:'Espalda',arms:'Brazos',core:'Abdomen',legs:'Piernas',cardio:'Cardio',other:'Otros'},K:{machine:'Máquina',barbell:'Barra',dumbbell:'Mancuerna',cable:'Polea',bodyweight:'Peso corporal',cardio:'Cardio'},
 M:{weight:'Con peso',time:'Por tiempo',body:'Peso corporal'},MT:{kg:'Peso',reps:'Reps',sets:'Series',sec:'Duración',extra:'P. extra'},
-F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon'}}};
+F:{navy:'Zeus',race:'Ares',teal:'Triton',neon:'Helios',ocean:'Poseidon',hermes:'Hermes'}}};
 let lang=ls.get('lang')||'de';if(!T[lang])lang='de';
 const t=k=>T[lang][k]??T.de[k]??k;
 const LOC={de:'de-DE',en:'en-GB',es:'es-ES'};const loc=()=>LOC[lang];
@@ -597,6 +611,8 @@ teal:{light:{bg:'#f4f9f9',bg2:'#d9efec',ink:'#0e3b43',mute:'#4f6f74',acc:'#ffd23
  dark:{bg:'#072328',bg2:'#0e3d44',ink:'#d3e6e4',mute:'#86a8aa',acc:'#d8b93a',accTx:'#e0c55a',accInk:'#072328',shA:'#c9a92c',shB:'#e9d67c',shInk:'#072328',tint:'#0d3036',sec:'#178a80',secInk:'#e8f4f2',line:'#123a40',card:'#0b2c32',statBg:'#0f4444',statInk:'#d3e6e4',statMute:'#86a8aa',cBg:'#0a2b31',cInk:'#d3e6e4',cMute:'#86a8aa',cLine:'#143f45',cTint:'#0f3439',con:'radial-gradient(120% 90% at 50% 0%,#0f4048 0%,#072328 70%)',nav:'rgba(8,40,46,.75)',navS:'#08282e',navInk:'#d3e6e4',danger:'#ff8a80',ok:'#5fbf87',sig:'#2ed3c3',sigInk:'#072328',stop:'#2ed3c3',stopInk:'#072328'}},
 neon:{light:{bg:'#f6f6f3',bg2:'#ebebe5',ink:'#111111',mute:'#5c5c55',acc:'#e1fa1c',accTx:'#111111',accInk:'#111111',shA:'#c8e600',shB:'#f2ff7a',shInk:'#111111',tint:'#efefe9',sec:'#111111',secInk:'#e8ff2a',line:'#e3e3dc',card:'#ffffff',statBg:'#111111',statInk:'#f4f2dc',statMute:'#b7b49a',cBg:'#161616',cInk:'#f4f2dc',cMute:'#a9a790',cLine:'#2f2f2a',cTint:'#1f1f1c',con:'linear-gradient(180deg,#f1ecb8 0%,#8f8b62 16%,#2a2a22 40%,#141412 68%,#0c0c0c 100%)',nav:'rgba(12,12,12,.82)',navS:'#0c0c0c',navInk:'#f4f2dc',danger:'#b3261e',ok:'#1e8e3e',sig:'#f28c3d',sigInk:'#111111',stop:'#f4f2dc',stopInk:'#111111',calDot:'#111111',calRing:'#ffffff',cl:'#111111',cd:'#e1fa1c'},
  dark:{bg:'#0d0d0b',bg2:'#23240f',ink:'#e6e4cf',mute:'#9a9884',acc:'#c3d81f',accTx:'#cfe23a',accInk:'#0d0d0b',shA:'#b2c614',shB:'#e3f27a',shInk:'#0d0d0b',tint:'#1c1d12',sec:'#3a3b2e',secInk:'#e6e4cf',line:'#26261e',card:'#161612',statBg:'#1d1e16',statInk:'#e6e4cf',statMute:'#9a9884',cBg:'#0a0a08',cInk:'#e6e4cf',cMute:'#9a9884',cLine:'#26261e',cTint:'#18180f',con:'radial-gradient(120% 90% at 50% 0%,#25260f 0%,#0d0d0b 70%)',nav:'rgba(10,10,8,.78)',navS:'#0a0a08',navInk:'#e6e4cf',danger:'#ff8a80',ok:'#7cc58f',sig:'#ff8a3d',sigInk:'#0d0d0b',stop:'#ff8a3d',stopInk:'#0d0d0b'}},
+hermes:{light:{bg:'#f7f5fb',bg2:'#ece6f6',ink:'#1e1530',mute:'#655c78',acc:'#3b1f6b',accTx:'#3b1f6b',accInk:'#ffffff',shA:'#3fc9a5',shB:'#a6f0da',shInk:'#1e1530',tint:'#efe9f8',sec:'#5fd3b3',secInk:'#1e1530',line:'#e4ddef',card:'#ffffff',statBg:'#3b1f6b',statInk:'#f4f0fb',statMute:'#c9bde3',cBg:'#2e1855',cInk:'#f4f0fb',cMute:'#bfb2da',cLine:'#45307a',cTint:'#3a2366',con:'linear-gradient(180deg,#4a2a85 0%,#2e1855 60%,#24124a 100%)',cAcc:'#5fd3b3',cAccInk:'#1e1530',nav:'rgba(46,24,85,.85)',navS:'#2e1855',navInk:'#f4f0fb',danger:'#b3261e',ok:'#1e8e3e',sig:'#c9a24a',sigInk:'#1e1530',stop:'#5fd3b3',stopInk:'#1e1530'},
+ dark:{bg:'#150c26',bg2:'#2a1850',ink:'#e9e3f5',mute:'#a094b8',acc:'#5fd3b3',accTx:'#7fe0c4',accInk:'#150c26',shA:'#c9a24a',shB:'#efd690',shInk:'#1e1530',tint:'#221540',sec:'#4a2f80',secInk:'#e9e3f5',line:'#2c1d4a',card:'#1c1233',statBg:'#2c1a4f',statInk:'#e9e3f5',statMute:'#a094b8',cBg:'#1a0f30',cInk:'#e9e3f5',cMute:'#a094b8',cLine:'#2e1f50',cTint:'#231544',con:'radial-gradient(120% 90% at 50% 0%,#3a2470 0%,#150c26 70%)',nav:'rgba(28,18,51,.8)',navS:'#1c1233',navInk:'#e9e3f5',danger:'#ff8a80',ok:'#5fbf87',sig:'#d4af55',sigInk:'#150c26',stop:'#5fd3b3',stopInk:'#150c26'}},
 ocean:{light:{bg:'#ffffff',bg2:'#ddeeff',ink:'#0b0b0d',mute:'#59606b',acc:'#0067b8',accTx:'#005a9e',accInk:'#ffffff',shA:'#005fa8',shB:'#4aa3ea',shInk:'#ffffff',tint:'#e3f1ff',sec:'#0b0b0d',secInk:'#ffffff',line:'#e2e7ee',card:'#f2f8ff',statBg:'#d6ebff',statInk:'#0b0b0d',statMute:'#46607a',cBg:'#ffffff',cInk:'#0b0b0d',cMute:'#59606b',cLine:'#e2e7ee',cTint:'#e3f1ff',con:'linear-gradient(180deg,#ffffff,#e9f3ff)',nav:'rgba(11,11,13,.8)',navS:'#0b0b0d',navInk:'#ffffff',danger:'#b3261e',ok:'#1e8e3e',sig:'#ff6f61',sigInk:'#ffffff',stop:'#ff6f61',stopInk:'#ffffff'},
  dark:{bg:'#08121d',bg2:'#10294a',ink:'#d4e1ee',mute:'#8597ab',acc:'#3d8fd6',accTx:'#5fa6e4',accInk:'#06101a',shA:'#2f7fc4',shB:'#7dbaf0',shInk:'#06101a',tint:'#0f2033',sec:'#24425f',secInk:'#d4e1ee',line:'#15263a',card:'#0d1b2b',statBg:'#122a42',statInk:'#d4e1ee',statMute:'#8597ab',cBg:'#0a1624',cInk:'#d4e1ee',cMute:'#8597ab',cLine:'#17293d',cTint:'#0f1f31',con:'radial-gradient(120% 90% at 50% 0%,#12304e 0%,#08121d 70%)',nav:'rgba(9,20,32,.75)',navS:'#091420',navInk:'#d4e1ee',danger:'#ff8a80',ok:'#5fbf87',sig:'#ef7a6d',sigInk:'#08121d',stop:'#ef7a6d',stopInk:'#08121d'}}};
 const OLDFAM={race:'race',navy:'navy',toxic:'teal',sand:'neon',beige:'neon',petrol:'navy',graphite:'navy',forest:'navy',bordeaux:'race',dark:'navy'};
@@ -678,7 +694,7 @@ function applyLang(){
 
 /* ---------- Einstellungen ---------- */
 function renderSettings(){
-  $('fams').innerHTML=['navy','teal','neon','ocean','race'].filter(k=>FAM[k]).map(k=>{const L=FAM[k].light,D=FAM[k].dark,half=h=>`<div style="background:${h.bg}"><i style="background:${h.acc}"></i><u style="background:${h.sec}"></u><s style="background:linear-gradient(135deg,${h.shA},${h.shB} 50%,${h.shA})"></s></div>`;
+  $('fams').innerHTML=['navy','teal','neon','ocean','hermes','race'].filter(k=>FAM[k]).map(k=>{const L=FAM[k].light,D=FAM[k].dark,half=h=>`<div style="background:${h.bg}"><i style="background:${h.acc}"></i><u style="background:${h.sec}"></u><s style="background:linear-gradient(135deg,${h.shA},${h.shB} 50%,${h.shA})"></s></div>`;
     return`<button class="fam" data-fam="${k}" aria-pressed="${k===fam}"><div class="p">${half(L)}${half(D)}</div><span>${esc(t('F')[k])}</span></button>`}).join('');
   document.querySelectorAll('#tmode [data-tm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===tmode));
   document.querySelectorAll('#langs [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
@@ -756,7 +772,7 @@ function tick(){
     $('clock').textContent=tm?dur(tm):'0:00';$('since').textContent=tm?t('today'):t('notIn');drawPlate(tm/90,false);
     $('go').textContent=btnLabel(0);$('go').className='big pri';
   }
-  $('undo').hidden=!v;$('finish').hidden=!v;
+  $('undo').hidden=!v;
   const tv=v||S.visits.filter(x=>x.date===ymd(new Date())).sort((a,b)=>(b.in||b.ts)-(a.in||a.ts))[0];$('noteBtn').hidden=!tv;$('noteBtn').dataset.v=tv?tv.id:'';
 }
 $('go').onclick=()=>{const v=openVisit(),n=Date.now(),q=seq();
@@ -764,7 +780,6 @@ $('go').onclick=()=>{const v=openVisit(),n=Date.now(),q=seq();
   const st=stage(v),k=q[st],r=strip(v);if(!k)return;r[k]=n;if(k==='ts'&&!r.in)r.in=n;if(k==='te'&&smode===2)r.out=n;put('visits',v.id,r);
   if(k==='te')toast(t('wellDone')+' '+dur((n-v.ts)/60000)+' '+t('trained'));else if(k==='out')toast(t('visitSaved'))};
 $('undo').onclick=()=>{const v=openVisit();if(!v)return;const q=seq(),st=stage(v);if(st<=1){arm($('undo'),()=>rawDel('visits',v.id),t('discard'));return}const r=strip(v);r[q[st-1]]=null;put('visits',v.id,r)};
-$('finish').onclick=()=>{const v=openVisit();if(!v)return;const r=strip(v),n=Date.now();for(const k of KEYS)if(!r[k])r[k]=n;put('visits',v.id,r)};
 $('noteBtn').onclick=()=>{const id=$('noteBtn').dataset.v;if(id){openVisitSheet(id);setTimeout(()=>$('vNote').focus(),50)}};
 function readTimes(dateStr,fields){const d=parseYmd(dateStr);let prev=0;const r={};
   for(const[k,f]of fields){const val=$(f).value;if(!val){r[k]=null;continue}const[h,m]=val.split(':').map(Number),x=new Date(d);x.setHours(h,m,0,0);if(+x<prev)x.setDate(x.getDate()+1);r[k]=+x;prev=+x}return r}
@@ -908,7 +923,7 @@ function fieldVals(l){if(!l)return{};return{kg:l.kg??'',reps:l.reps??'',sets:l.s
 function buildLogFields(e,keep){if(!e)return;const ms=measOf(e),old={};if(keep)$('logFields').querySelectorAll('input').forEach(i=>old[i.id]=i.value);
   const pre=fieldVals(editLog||lastLog(e.id));
   $('logFields').innerHTML=`<div class="full"><label for="lDate">${esc(t('date'))}</label><input type="date" id="lDate" required value="${esc(old.lDate||(editLog?editLog.date:ymd(new Date())))}"></div>`+
-    FIELDS[ms].map(([k,lab,st,im])=>`<div><label for="lf_${k}">${esc(t(lab))}</label><input type="number" id="lf_${k}" step="${st}" min="0" inputmode="${im}" value="${esc(old['lf_'+k]??pre[k]??'')}"></div>`).join('')+
+    FIELDS[ms].map(([k,lab,st,im])=>`<div${k==='min'?' class="colon"':''}><label for="lf_${k}">${esc(t(lab))}</label><input type="number" id="lf_${k}" step="${st}" min="0" inputmode="${im}" value="${esc(old['lf_'+k]??pre[k]??'')}"></div>`).join('')+
     `<div class="full"><label for="lNote">${esc(t('note'))}</label><input type="text" id="lNote" maxlength="200" placeholder="${esc(t('logNotePh'))}" value="${esc(old.lNote??(editLog&&editLog.note)??'')}"></div>`}
 function readVals(getter,ms){const num=k=>{const v=parseFloat(String(getter(k)??'').replace(',','.'));return isNaN(v)?null:v};const r={kg:null,reps:null,sets:null,sec:null,extra:null};
   if(ms==='weight'){r.kg=num('kg');r.reps=num('reps');r.sets=num('sets')}
@@ -965,19 +980,27 @@ function beep(){try{const c=P.ctx;if(!c)return;[0,.35,.7].forEach(o=>{const g=c.
 function startPause(s){try{P.ctx=P.ctx||new(window.AudioContext||window.webkitAudioContext)();P.ctx.resume&&P.ctx.resume()}catch(e){}P.total=s;P.end=Date.now()+s*1000;P.over=0;P.ex=openEx;updPause()}
 function stopPause(){P.end=0;updPause()}
 function trainingOn(){const now=Date.now();return S.visits.some(v=>v.ts&&!v.te&&now-v.ts<8*3600e3)}
-let pdOpen=false;
-function updPause(){
+let pdOpen=false,pdOwn=false;
+const fmtT=x=>Math.floor(x/60)+':'+pad(x%60);
+function parseT(v){v=String(v||'').trim().replace(',',':').replace('.',':');if(!v)return 0;if(v.includes(':')){const[a,b]=v.split(':');return (parseInt(a)||0)*60+(parseInt(b)||0)}return parseInt(v)||0}
+function updPause(force){
   let rem=P.end?Math.ceil((P.end-Date.now())/1000):0;
-  if(P.end&&rem<=0){P.end=0;rem=0;P.over=Date.now();beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}toast(t('pauseOver'))}
-  const show=!!(P.end||trainingOn()||(P.over&&Date.now()-P.over<5000));$('pdock').hidden=!show;if(!show)pdOpen=false;
-  $('pdTxt').textContent=P.end?t('pauseL')+' '+Math.floor(rem/60)+':'+pad(rem%60):t('pauseL');
-  $('pdMain').className=P.end?'run':(P.over&&Date.now()-P.over<5000?'over':'');$('pdFill').style.width=P.end?(100*(1-rem/P.total))+'%':'0';
+  if(P.end&&rem<=0){P.end=0;rem=0;P.over=Date.now();beep();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}toast(t('pauseOver'))}
+  const over=!!P.over&&Date.now()-P.over<5000;
+  const show=!!(P.end||trainingOn()||over);$('pdock').hidden=!show;document.body.classList.toggle('dock',show);if(!show){pdOpen=false;pdOwn=false}
+  const m=$('pdMain');m.className=P.end?'run':over?'over':'';
+  const lab=over&&!P.end?t('pauseOver'):t('pauseL');m.querySelectorAll('.pdT').forEach(x=>x.textContent=lab);m.querySelectorAll('.pdR').forEach(x=>x.textContent=P.end?fmtT(rem):'');
+  const f=P.end?Math.min(100,100*(1-(P.end-Date.now())/1000/P.total)):0;$('pdFill').style.width=f+'%';$('pdOv').style.clipPath=`inset(0 ${100-f}% 0 0)`;
   $('pdOpts').hidden=!pdOpen;
-  if(pdOpen)$('pdOpts').innerHTML=[30,60,90,120].map(x=>`<button type="button" data-p="${x}">${Math.floor(x/60)}:${pad(x%60)}</button>`).join('')+(P.end?`<button type="button" class="stp" data-p="0" aria-label="${esc(t('stop'))}">✕</button>`:'');
+  if(pdOpen&&(force||!$('pdOpts').contains(document.activeElement))){const own=+ls.get('tcustom')||0,L=[30,60,90,120];
+    $('pdOpts').innerHTML=pdOwn?`<form id="pdOwnF"><input id="pdOwnI" inputmode="numeric" placeholder="${esc(t('ownPh'))}" aria-label="${esc(t('ownT'))}" value="${own?fmtT(own):''}"><button class="pri" type="submit">▶</button></form>`
+      :L.map(x=>`<button type="button" data-p="${x}">${fmtT(x)}</button>`).join('')+(own&&!L.includes(own)?`<button type="button" data-p="${own}">${fmtT(own)}</button>`:'')+`<button type="button" class="own" data-own="1">${esc(t('ownT'))}</button>`+(P.end?`<button type="button" class="stp" data-p="0" aria-label="${esc(t('stop'))}">✕</button>`:'');
+    if(pdOwn)setTimeout(()=>{const i=$('pdOwnI');if(i){i.focus();i.select()}},30)}
 }
-$('pdMain').onclick=()=>{pdOpen=!pdOpen;updPause()};
-$('pdOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;pdOpen=false;if(+b.dataset.p)startPause(+b.dataset.p);else stopPause()};
-document.addEventListener('click',e=>{if(pdOpen&&e.target.isConnected&&!e.target.closest('#pdock')){pdOpen=false;updPause()}});
+$('pdMain').onclick=()=>{pdOpen=!pdOpen;pdOwn=false;updPause(true)};
+$('pdOpts').onclick=e=>{if(e.target.closest('[data-own]')){pdOwn=true;updPause(true);return}const b=e.target.closest('[data-p]');if(!b)return;pdOpen=false;if(+b.dataset.p)startPause(+b.dataset.p);else stopPause()};
+$('pdOpts').addEventListener('submit',e=>{e.preventDefault();const v=parseT($('pdOwnI').value);if(v>0&&v<=3600){ls.set('tcustom',String(v));pdOpen=false;pdOwn=false;document.activeElement.blur();startPause(v)}});
+document.addEventListener('click',e=>{if(pdOpen&&e.target.isConnected&&!e.target.closest('#pdock')){pdOpen=false;pdOwn=false;updPause()}});
 
 /* ---------- Diagramme ---------- */
 const charts=new Map();
@@ -1067,7 +1090,7 @@ function planRows(p,pre){
   const today=ymd(new Date()),ids=planIds(p);if(!ids.length)return`<div class="empty">${esc(t('planEmpty'))}</div>`;
   const[d,n]=planDone(p);
   return`<div class="mute" style="font-size:14px;margin-bottom:4px">${d} / ${n} ${esc(t('doneOf'))}</div>`+ids.map(id=>{const e=S.exercises.find(x=>x.id===id),ms=measOf(e),tl=S.logs.filter(l=>l.exId===id&&l.date===today&&l.plan===p.id).sort((a,b)=>b.ts-a.ts)[0],l=tl||lastLog(id),k=esc(id),pv=fieldVals(l);
-    return`<div class="prow${tl?' done':''}"><button class="nm" data-ex="${k}">${esc(nameOf(e))}<small>${tl?'✓ '+esc(fmtLog(tl,ms)):l?esc(fmtLog(l,ms))+' · '+esc(dShort(l.date)):esc(t('M')[ms])}</small></button>${FIELDS[ms].map(([f,lab,st,im])=>`<input id="${pre}${f}_${k}" type="number" step="${st}" min="0" inputmode="${im}" value="${esc(pv[f]??'')}" aria-label="${esc(t(lab))}" placeholder="${esc(f==='kg'?'kg':f==='extra'?'+kg':f==='min'?'min':f==='sec'?'s':t(f))}">`).join('')}<button class="ok" data-lg="${k}" aria-label="${esc(t('log'))}">✓</button></div>`}).join('')}
+    return`<div class="prow${tl?' done':''}"><button class="nm" data-ex="${k}">${esc(nameOf(e))}<small>${tl?'✓ '+esc(fmtLog(tl,ms)):l?esc(fmtLog(l,ms))+' · '+esc(dShort(l.date)):esc(t('M')[ms])}</small></button>${FIELDS[ms].map(([f,lab,st,im])=>`${f==='min'?'<span class="colon">':''}<input id="${pre}${f}_${k}" type="number" step="${st}" min="0" inputmode="${im}" value="${esc(pv[f]??'')}" aria-label="${esc(t(lab))}" placeholder="${esc(f==='kg'?'kg':f==='extra'?'+kg':f==='min'?'min':f==='sec'?'s':t(f))}">${f==='min'?'</span>':''}`).join('')}<button class="ok" data-lg="${k}" aria-label="${esc(t('log'))}">✓</button></div>`}).join('')}
 function keepInputs(box,fn){const vals={};box.querySelectorAll('input').forEach(i=>{if(i.dataset.dirty)vals[i.id]=i.value});const act=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:null;fn();for(const id in vals){const i=$(id);if(i){i.value=vals[id];i.dataset.dirty=1}}if(act&&$(act))$(act).focus()}
 function rowClick(e,pre){
   const ex=e.target.closest('[data-ex]');if(ex){openSheet(ex.dataset.ex);return}
