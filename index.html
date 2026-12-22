@@ -62,6 +62,12 @@ button:active{transform:scale(.97)}
 #newEx,#plNew{background:var(--sig);color:var(--sigInk);box-shadow:0 4px 14px color-mix(in srgb,var(--sig) 35%,transparent)}
 .pclock.over{color:var(--sig)}
 .big{width:100%;font-family:"Barlow Condensed",sans-serif;font-size:24px;min-height:56px;border-radius:16px}
+#go{width:144px;height:144px;min-height:0;margin:6px auto 4px;padding:12px;border-radius:50%!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:18px;line-height:1.05;text-align:center;background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(255,255,255,.14));animation:goPulse 3.2s ease-in-out infinite}
+#go svg{width:34px;height:34px;flex:none}
+#go span{max-width:110px}
+#go.pri{--gc:var(--acc)}#go.stopb{--gc:var(--stop)}
+@keyframes goPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.16),0 0 0 0 color-mix(in srgb,var(--gc) 35%,transparent)}50%{box-shadow:0 6px 18px rgba(0,0,0,.16),0 0 26px 8px color-mix(in srgb,var(--gc) 30%,transparent)}}
+@media (prefers-reduced-motion:reduce){#go{animation:none}}
 .danger{color:var(--danger)}
 .armed{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff!important}
 .x{min-height:36px;padding:4px 12px;font-size:14px}
@@ -119,8 +125,8 @@ button:active{transform:scale(.97)}
 <div class="pinbar glass" id="pinBar" hidden><button class="go" id="pinGo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg><b id="pinName"></b><em id="pinProg"></em></button><button class="un" id="pinX" aria-label="Fixierung lösen">✕</button></div>
 
 <style>
-.console{position:relative;overflow:hidden;--acc:var(--cAccR);--accInk:var(--cAccInkR);--bg:var(--cBg);--ink:var(--cInk);--mute:var(--cMute);--line:var(--cLine);--tint:var(--cTint);background:var(--con);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:22px 16px 14px;margin-top:6px;box-shadow:0 10px 30px rgba(0,0,0,.10)}
-.console::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,var(--acc) 0 4px,transparent 4px 7px,var(--sec) 7px 9px,transparent 9px)}
+.console{position:relative;background:none;color:var(--ink);border:0;border-radius:0;padding:4px 0 6px;margin-top:2px;box-shadow:none}
+.console::before{display:none}
 .plate{position:relative;width:min(70vw,270px);aspect-ratio:1;margin:2px auto 8px}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .plate .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 18%}
@@ -188,7 +194,7 @@ button:active{transform:scale(.97)}
 </section>
 
 <style>
-.plrow{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(90deg,var(--pc,var(--acc)) 0 5px,transparent 5px),var(--card);position:relative}
+.plrow{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);position:relative}
 .plrow:has(.menu){z-index:5}
 .plrow .t{flex:1;min-width:0;cursor:pointer}
 .pinb{width:44px;padding:0;display:grid;place-items:center}
@@ -223,7 +229,7 @@ button:active{transform:scale(.97)}
 </style>
 <section id="v-ueb" class="view" hidden>
   <div class="toprow"><span class="mute" style="font-size:14px" id="exCount"></span><button class="pri glow" id="newEx" data-t="new"></button></div>
-  <div class="tools"><div><label for="exSort" data-t="sort"></label><select id="exSort" class="sortsel"></select></div><button class="rev" id="exRev" aria-pressed="false" aria-label="↑↓">⇅</button><div><label for="exFilter" data-t="group"></label><select id="exFilter" class="fsel"></select></div></div>
+  <div class="tools"><div><label for="exSort" data-t="sort"></label><select id="exSort" class="sortsel"></select></div><button class="rev" id="exRev" aria-pressed="false" aria-label="↑↓"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><div><label for="exFilter" data-t="group"></label><select id="exFilter" class="fsel"></select></div></div>
   <div class="exgrid" id="exGrid"></div>
 </section>
 
@@ -254,6 +260,41 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-family:Manr
 .trashbtn span{flex:1}.trashbtn b{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--tint);color:var(--accTx);font-size:13px;display:grid;place-items:center}
 .trashbtn b:empty{display:none}.trashbtn i{font-style:normal;font-size:22px;color:var(--mute)}
 #exForm .row,#sheet details .row{grid-template-columns:1fr 1fr}
+.panel,.item,.ex,.pc,.plrow,.stat{border-color:transparent!important;box-shadow:var(--sh1)}
+.panel{border-radius:22px}.item,.ex,.pc,.plrow{border-radius:18px}
+.ex{position:relative;padding-right:34px}
+.ex::after{content:"";position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2.2px solid var(--mute);border-top:2.2px solid var(--mute);transform:translateY(-50%) rotate(45deg)}
+select{-webkit-appearance:none;appearance:none;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center;background-size:15px;padding-right:38px!important}
+.sortsel,.fsel{border-radius:999px!important;border-color:transparent!important;box-shadow:var(--sh1);background-color:var(--card)}
+.rev{width:42px;height:42px;min-height:0;padding:0!important;border-radius:50%!important;border-color:transparent!important;box-shadow:var(--sh1);background:var(--card);display:grid;place-items:center;align-self:end}
+.rev svg{display:block}
+.sortsel,.fsel{height:42px;min-height:42px;padding-top:0!important;padding-bottom:0!important}
+.pinb,.xbtn{width:42px;height:42px;min-height:0;padding:0!important;border-radius:50%;display:grid;place-items:center}
+.pinb svg,.xbtn svg{display:block}
+.stat{position:relative;overflow:hidden;border-left:0!important;border-radius:18px;padding:12px 14px 18px}
+.stat .sti{position:absolute;top:11px;right:12px;width:20px;height:20px;color:currentColor;opacity:.75}.stat .sti svg{width:100%;height:100%;display:block}
+.stat b{padding-right:24px}
+.stat::before,.plrow::before,.hero.flat::after{content:"";position:absolute;right:0;bottom:0;width:58%;height:78%;background:var(--sk,var(--stripe,var(--acc)));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100H100V0C99.7 42 97.8 70 91.5 83C80 97 42 99.8 0 100Z'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100H100V0C99.7 42 97.8 70 91.5 83C80 97 42 99.8 0 100Z'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat;pointer-events:none;z-index:0}
+.plrow::before{width:34%;height:70%;border-bottom-right-radius:inherit}
+.hero.flat::after{width:34%;height:80%}
+.stat>*:not(.menu),.plrow>*:not(.menu),.hero.flat>*{position:relative;z-index:1}
+.plrow>.menu,.item>.menu{z-index:20}
+.stat .sti{position:absolute}
+.stat span{display:block;padding-right:34px;position:relative;z-index:1}
+.dots{display:none!important}
+.item:has(>.dots),.plrow{padding-right:34px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#sHist .item:has(>.dots){padding-right:12px}
+.item:has(>.dots)::after,.plrow::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border-right:2.2px solid var(--mute);border-top:2.2px solid var(--mute);transform:translateY(-50%) rotate(45deg);pointer-events:none}
+#sHist .item:has(>.dots)::after{display:none}
+.toprow.hd{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.toprow.hd h3{margin:0;flex:1;min-width:0;text-align:left;font:700 24px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+.toprow.hd>.xbtn{margin-left:auto}
+.toprow.hd .hr{display:flex;justify-content:flex-end;gap:8px;min-width:44px}
+.xbtn{width:42px;height:42px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:0;box-shadow:var(--sh1)}
+.hsave{min-height:40px;padding:0 18px;border-radius:999px}
+.actrow{display:flex;gap:10px;align-items:center;margin-top:18px}.actrow .pri{flex:1}
+.actrow .linkd{border:1.5px solid color-mix(in srgb,var(--danger) 45%,transparent)!important;border-radius:14px;min-height:46px;padding:0 16px}
+.linkd{background:none!important;border:0!important;box-shadow:none!important;color:var(--danger);font-weight:600;font-size:14px;min-height:36px;padding:6px 10px}
 .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0}
 .swatches button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--bg);background:var(--c,var(--tint));box-shadow:0 0 0 1px var(--line);font-size:20px;font-weight:700;color:var(--mute);display:grid;place-items:center}
@@ -299,7 +340,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-family:Manr
   <label for="fx" data-t="ex"></label><select id="fx"></select>
   <div class="panel" style="margin-top:10px"><div class="seg" id="fTog" style="margin-bottom:8px"></div><div class="fig" id="wFig"></div><p class="mute" style="font-size:13px;margin:8px 0 0" id="wNote"></p></div>
   <h2 data-t="allEx"></h2>
-  <div class="tools"><div><label for="pSort" data-t="sort"></label><select id="pSort" class="sortsel"></select></div><button class="rev" id="pRev" aria-pressed="false" aria-label="↑↓">⇅</button><div><label for="pFilter" data-t="group"></label><select id="pFilter" class="fsel"></select></div></div>
+  <div class="tools"><div><label for="pSort" data-t="sort"></label><select id="pSort" class="sortsel"></select></div><button class="rev" id="pRev" aria-pressed="false" aria-label="↑↓"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><div><label for="pFilter" data-t="group"></label><select id="pFilter" class="fsel"></select></div></div>
   <div class="pgrid" id="pGrid"></div>
   <h2 data-t="body"></h2>
   <label for="bm" data-t="metric"></label><select id="bm"></select>
@@ -313,17 +354,23 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-family:Manr
 
 <style>
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;justify-content:center}
-nav button{--s:min(56px,calc((100vw - 72px)/5));width:var(--s);height:var(--s);min-height:0;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;color:var(--navInk);background:var(--navS);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .2s,background .2s}
+nav button{--s:min(50px,calc((100vw - 80px)/5));width:var(--s);height:var(--s);min-height:0;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;color:var(--ink);background:linear-gradient(0deg,color-mix(in srgb,var(--card) 90%,#000),color-mix(in srgb,var(--card) 80%,#fff));border:0;box-shadow:var(--sh1),0 2px 8px rgba(0,0,0,.08);transition:transform .2s,background .2s}
 nav button svg{width:25px;height:25px}
 nav button span{max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
-nav button[aria-current=true]{background:var(--sheen);color:var(--shInk);transform:translateY(-4px);border-color:rgba(255,255,255,.45);box-shadow:0 0 0 1px color-mix(in srgb,var(--shA) 60%,transparent),0 0 20px 3px color-mix(in srgb,var(--shA) 48%,transparent),0 8px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+nav button[aria-current=true]{background:linear-gradient(0deg,color-mix(in srgb,var(--shA) 88%,#000),color-mix(in srgb,var(--shA) 78%,#fff));color:var(--navAct);transform:translateY(-3px);box-shadow:0 0 18px 2px color-mix(in srgb,var(--shA) 45%,transparent),0 8px 18px rgba(0,0,0,.18)}
 .sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
 html.lock,html.lock body{overflow:hidden}
 .sheet>div{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);width:100%;max-width:720px;max-height:92svh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:16px max(5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .25s ease-out;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .hero{aspect-ratio:16/8;border-radius:18px;overflow:hidden;background:var(--tint);margin-bottom:12px;position:relative;color:var(--accTx)}
 .hero img{width:100%;height:100%;object-fit:cover}
-.hero.flat{aspect-ratio:auto;min-height:0}
-.hero.flat .nm{position:relative;padding:16px 14px 16px 26px}
+.hero.flat{aspect-ratio:auto;min-height:0;--sk:var(--skCard);background:var(--card);box-shadow:var(--sh1);overflow:hidden}
+.hero.flat{display:flex;align-items:center;gap:16px;padding:16px}
+.hero.flat .nm{position:relative;padding:0;flex:1;min-width:0;font-size:clamp(26px,7vw,36px)}
+.hav{position:relative;width:76px;height:76px;flex:none;border-radius:20px;background:var(--tint);color:var(--accTx);display:grid;place-items:center}
+.hav>.gi{width:58px;height:58px}.hav>img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.bdg{position:absolute;right:-7px;bottom:-7px;width:32px;height:32px;border-radius:50%;background:var(--card);color:var(--accTx);display:grid;place-items:center;box-shadow:var(--sh1);border:2px solid var(--card)}
+.bdg svg{width:18px;height:18px}.bdg .gi{width:24px;height:24px}
+.bdg.b2{right:auto;left:-7px}
 .heroic{display:flex;gap:10px;margin:-2px 0 12px}
 .heroic span{width:64px;height:64px;border-radius:16px;background:var(--tint);color:var(--accTx);display:grid;place-items:center}
 .heroic .gi{width:50px;height:50px}.heroic svg{width:40px;height:40px}
@@ -333,7 +380,7 @@ html.lock,html.lock body{overflow:hidden}
 .hero .nm small{display:block;font:600 13px Manrope,sans-serif;font-style:normal;text-transform:none;color:var(--mute);margin-top:6px}
 .hero.photo .nm{color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
 .hero.photo .nm small{color:rgba(255,255,255,.85)}
-.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:1;background:linear-gradient(90deg,var(--acc) 0 4px,transparent 4px 7px,var(--sec) 7px 9px,transparent 9px)}
+.hero::before{display:none}
 .vsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .pause{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:10px}
 .pclock{font:700 42px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2ch}
@@ -352,10 +399,9 @@ html.lock,html.lock body{overflow:hidden}
 .fam{flex:0 0 120px;aspect-ratio:1;padding:0;overflow:hidden;border-radius:18px;border:2px solid var(--line);scroll-snap-align:start;display:flex;flex-direction:column;text-align:left}
 .fam .p{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .fam .p div{position:relative}
-.fam .p i{position:absolute;left:8px;right:8px;top:9px;height:30px;border-radius:7px}
-.fam .p u{position:absolute;left:8px;width:55%;top:45px;height:12px;border-radius:4px}
-.fam .p b{position:absolute;left:8px;right:8px;bottom:9px;height:10px;border-radius:5px}
-.fam .p s{position:absolute;right:8px;top:45px;width:12px;height:12px;border-radius:50%}
+.fam .p i{position:absolute;left:8px;right:8px;top:9px;bottom:30px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.fam .p b{position:absolute;left:8px;right:8px;bottom:9px;height:12px;border-radius:6px}
+.fam .p s{position:absolute;right:2px;top:2px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 .fam span{display:block;padding:7px 10px;font-size:13px;line-height:1.2;background:var(--card);color:var(--ink);font-weight:600}
 .fam[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink)}
@@ -388,14 +434,14 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 <!-- Übung -->
 <div class="sheet" id="sheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><span></span><button id="sClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3></h3><span class="hr"><button class="xbtn" id="sClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <div class="hero" id="sHero"></div>
-  <div class="heroic" id="sIcons"></div>
-  <form class="panel" id="logForm">
+  <div class="heroic" id="sIcons" hidden></div>
+  <div class="panel"><div class="seg" id="sTog" style="margin-bottom:8px"></div><div class="fig" id="sFig" style="min-height:210px"></div></div>
+  <form class="panel" id="logForm" style="margin-top:10px">
     <div class="row" id="logFields"></div>
     <button class="pri" type="submit" id="lSave" data-t="log"></button>
   </form>
-  <div class="panel" style="margin-top:10px"><div class="seg" id="sTog" style="margin-bottom:8px"></div><div class="fig" id="sFig" style="min-height:210px"></div></div>
   <h3 style="margin:16px 0 8px" data-t="history"></h3>
   <div class="list" id="sHist"></div>
   <details style="margin-top:12px"><summary data-t="editEx"></summary>
@@ -410,7 +456,7 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 <!-- Besuch -->
 <div class="sheet" id="vSheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 id="vTitle"></h3><button id="vClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3 id="vTitle"></h3><span class="hr"><button class="xbtn" id="vClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <div class="vsum" id="vSum"></div>
   <div id="vLogs"></div>
   <form class="panel" id="vForm" style="margin-top:12px">
@@ -422,31 +468,31 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
     <div><label for="vOut" data-t="out"></label><input type="time" id="vOut"></div>
     <div class="full" id="vPlansWrap"><label data-t="trainedPlans"></label><div class="vplans" id="vPlans"></div></div>
     <div class="full"><label for="vNote" data-t="note"></label><textarea id="vNote" data-tp="notePh"></textarea></div></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" type="submit" data-t="save"></button><button type="button" class="danger" id="vDel" data-t="delVisit"></button></div>
+    <div class="actrow"><button class="pri" type="submit" data-t="save"></button><button type="button" class="linkd" id="vDel" data-t="delVisit"></button></div>
   </form>
 </div></div>
 
 <!-- Plan-Editor -->
 <div class="sheet" id="pSheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 data-t="planEd"></h3><button id="plClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3 data-t="planEd"></h3><span class="hr"><button class="xbtn" id="plClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <form class="panel" id="plForm">
     <div class="row"><div style="grid-column:span 2"><label for="plName" data-t="planName"></label><input id="plName" required data-tp="planPh"></div><div class="full"><label data-t="colorL"></label><div class="swatches" id="plSw"></div><input type="color" id="plColor" value="#14275a" class="vh" tabindex="-1" aria-hidden="true"></div></div>
     <label data-t="planDays"></label><div class="days7" id="plDays"></div>
     <label style="margin-top:14px" data-t="planEx"></label><div id="plEx"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="pri" type="submit" data-t="save"></button><button type="button" id="plCancel" data-t="cancel"></button><button type="button" class="danger" id="plDel" data-t="delPlan" hidden></button></div>
+    <div class="actrow"><button class="pri" type="submit" data-t="save"></button><button type="button" id="plCancel" hidden></button><button type="button" class="linkd" id="plDel" data-t="delPlan" hidden></button></div>
   </form>
 </div></div>
 
 <!-- Plan ausführen -->
 <div class="sheet" id="runSheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 id="runTitle"></h3><div style="display:flex;gap:8px"><button class="pinb" id="runPin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg></button><button id="runClose" data-t="close"></button></div></div>
+  <div class="toprow hd"><h3 id="runTitle"></h3><div class="hr"><button class="pinb" id="runPin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg></button><button class="xbtn" id="runClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div id="runBody"></div>
   <div style="margin-top:14px"><button class="x" id="runEdit" data-t="editPlan"></button></div>
 </div></div>
 
 <!-- Profil -->
 <div class="sheet" id="profSheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 data-t="profile"></h3><button id="profClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3 data-t="profile"></h3><span class="hr"><button class="xbtn" id="profClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <div class="cur" id="curVals"></div>
   <form class="panel" id="hForm" style="margin-bottom:10px;display:flex;gap:10px;align-items:end"><div style="flex:1"><label for="hIn" data-t="height"></label><input type="number" id="hIn" min="80" max="250" step="1" inputmode="numeric"></div><button class="pri" type="submit" data-t="save"></button></form>
   <form class="panel" id="bForm"><h3 style="margin-bottom:10px" data-t="bodyAdd"></h3><div class="row"><div class="full"><label for="bDate" data-t="date"></label><input type="date" id="bDate" required></div><div id="bFields" style="display:contents"></div></div>
@@ -457,7 +503,7 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 <!-- Einstellungen -->
 <div class="sheet" id="settings" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 data-t="settings"></h3><button id="setClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3 data-t="settings"></h3><span class="hr"><button class="xbtn" id="setClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <h3 style="margin:6px 0 8px" data-t="clockStyle"></h3>
   <div class="seg minis" id="cmode" style="--n:2"><button data-c="ring" id="cmRing"></button><button data-c="bar" id="cmBar"></button></div>
   <h3 style="margin:18px 0 8px" data-t="stampMode"></h3>
@@ -475,20 +521,20 @@ details summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 <!-- Neue Übung -->
 <div class="sheet" id="exNewSheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 data-t="newExT"></h3><button id="exNewClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3 data-t="newExT"></h3><span class="hr"><button class="xbtn" id="exNewClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <form id="exForm" autocomplete="off">
     <div class="row"><div class="full sugwrap"><label for="exName" data-t="name"></label><input id="exName" required data-tp="namePh"><div class="sugg" id="sugg" hidden></div></div>
     <div><label for="exGroup" data-t="group"></label><select id="exGroup" class="gsel"></select></div>
     <div><label for="exKind" data-t="kind"></label><select id="exKind" class="ksel"></select></div>
     <div><label for="exMeas" data-t="measure"></label><select id="exMeas" class="msel"></select></div>
     <div><label for="exPhoto" data-t="photo"></label><label class="photobtn" for="exPhoto"><span class="pth" id="exPhTh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span id="exPhTx" data-t="photoPick"></span></label><input type="file" id="exPhoto" accept="image/*" class="vh"></div></div>
-    <button class="pri" type="submit" id="exSave" data-t="saveEx"></button> <button type="button" id="exCancel" data-t="cancel"></button>
+    <div class="actrow"><button class="pri" type="submit" id="exSave" data-t="save"></button><button type="button" id="exCancel" hidden></button></div>
   </form>
 </div></div>
 
 <!-- Papierkorb -->
 <div class="sheet" id="trashSheet" hidden><div>
-  <div class="toprow" style="margin-top:0"><h3 data-t="trash"></h3><button id="trashClose" data-t="close"></button></div>
+  <div class="toprow hd"><h3 data-t="trash"></h3><span class="hr"><button class="xbtn" id="trashClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <p class="mute" style="margin-top:0;font-size:14px" data-t="trashNote"></p>
   <div id="trashList"></div>
 </div></div>
@@ -598,7 +644,10 @@ const measOf=e=>MEAS.includes(e.measure)?e.measure:measDefault(kindOf(e),libOf(e
 const METRICS={weight:['kg','reps','sets'],time:['sec','sets'],body:['reps','extra','sets']};
 const hexRGB=h=>{h=String(h||'').trim();if(!/^#[0-9a-f]{3,8}$/i.test(h))return null;h=h.slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h.slice(0,6),16);return[n>>16&255,n>>8&255,n&255]};
 const cdist=(a,b)=>{const x=hexRGB(a),y=hexRGB(b);if(!x||!y)return 999;return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
-function stripeOf(h){for(const c of[h.acc,h.sig,h.sec,h.statInk])if(cdist(c,h.statBg)>=140)return c;return h.statInk}
+function stripeOf(h,tile){tile=tile||h.statBg;for(const c of[h.acc,h.sig,h.sec,h.statInk,h.ink])if(cdist(c,tile)>=140&&cdist(c,h.bg)>=90)return c;return h.statInk}
+function skFor(c){const th=FAM[fam][isDark()?'dark':'light'];if(cdist(c,th.card)>=90&&cdist(c,th.bg)>=90)return c;return stripeOf(th,th.card)}
+const SI={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',avg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V11M12 16V7M17 16v-4"/></svg>'};
+const stat=(ic,b,sp)=>`<div class="stat"><i class="sti">${SI[ic]}</i><b>${b}</b><span>${sp}</span></div>`;
 const mval=(l,m)=>{const v=m==='sec'?l.sec:l[m];return v==null||v===''?null:+v};
 function fmtLog(l,ms){const p=[];
   if(ms==='time'){if(l.sec)p.push(mmss(l.sec)+' '+t('min'))}
@@ -626,7 +675,7 @@ let fam=ls.get('fam');if(fam==='hermes')fam='neon';if(!FAM[fam])fam=OLDFAM[ls.ge
 let tmode=ls.get('tmode');if(!['auto','light','dark'].includes(tmode))tmode='auto';
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 const isDark=()=>tmode==='dark'||(tmode==='auto'&&!!(mq&&mq.matches));
-function applyTheme(){const th=FAM[fam][isDark()?'dark':'light'],r=document.documentElement;for(const k of['cl','cd','calDot','calRing','cAcc','cAccInk'])r.style.removeProperty('--'+k);for(const k in th)r.style.setProperty('--'+k,th[k]);r.style.colorScheme=isDark()?'dark':'light';r.dataset.fam=fam;r.dataset.mode=isDark()?'dark':'light';r.style.setProperty('--cAccR',th.cAcc||th.acc);r.style.setProperty('--stripe',stripeOf(th));{const h=(th.statBg||'#fff').replace('#',''),n=parseInt(h.length===3?h.replace(/./g,'$&$&'):h,16),lum=(0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255;r.style.setProperty('--statGrad',lum<.5?'linear-gradient(0deg,rgba(255,255,255,0) 15%,rgba(255,255,255,.12))':'linear-gradient(180deg,rgba(255,255,255,.8),color-mix(in srgb,var(--acc) 9%,transparent))')}r.style.setProperty('--cAccInkR',th.cAccInk||th.accInk);r.style.setProperty('--cardGrad',isDark()?'linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 70%)':'linear-gradient(180deg,rgba(255,255,255,.75),color-mix(in srgb,var(--acc) 6%,transparent))');
+function applyTheme(){const th=FAM[fam][isDark()?'dark':'light'],r=document.documentElement;for(const k of['cl','cd','calDot','calRing','cAcc','cAccInk'])r.style.removeProperty('--'+k);for(const k in th)r.style.setProperty('--'+k,th[k]);r.style.colorScheme=isDark()?'dark':'light';r.dataset.fam=fam;r.dataset.mode=isDark()?'dark':'light';r.style.setProperty('--cAccR',th.cAcc||th.acc);r.style.setProperty('--stripe',stripeOf(th));r.style.setProperty('--skCard',stripeOf(th,th.card));{const c=hexRGB(th.shA)||[0,0,0],L=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;r.style.setProperty('--navAct',L>0.62?(th.shInk||'#111'):'#ffffff')}r.style.setProperty('--ringC',th.ring||(cdist(th.cBg,th.bg)>=110?th.cBg:th.shA));{const ac=(th.accTx||th.acc).replace('#','%23');r.style.setProperty('--chev',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='${ac}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`);r.style.setProperty('--sh1',isDark()?'0 1px 2px rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.38)':'0 1px 3px rgba(0,0,0,.07),0 6px 18px rgba(60,40,20,.11)')}{const h=(th.statBg||'#fff').replace('#',''),n=parseInt(h.length===3?h.replace(/./g,'$&$&'):h,16),lum=(0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255;r.style.setProperty('--statGrad',lum<.5?'linear-gradient(0deg,rgba(255,255,255,0) 15%,rgba(255,255,255,.12))':'linear-gradient(180deg,rgba(255,255,255,.8),color-mix(in srgb,var(--acc) 9%,transparent))')}r.style.setProperty('--cAccInkR',th.cAccInk||th.accInk);r.style.setProperty('--cardGrad',isDark()?'linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 70%)':'linear-gradient(180deg,rgba(255,255,255,.75),color-mix(in srgb,var(--acc) 6%,transparent))');
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.remove());const meta=document.createElement('meta');meta.name='theme-color';meta.content=th.bg;document.head.append(meta);document.documentElement.style.backgroundColor=th.bg;renderSettings();if(typeof render==='function'&&booted)render()}
 if(mq){try{mq.addEventListener('change',()=>{if(tmode==='auto')applyTheme()})}catch(e){try{mq.addListener(()=>{if(tmode==='auto')applyTheme()})}catch(x){}}}
 let smode=ls.get('smode')==='2'?2:4;
@@ -700,7 +749,7 @@ function applyLang(){
 
 /* ---------- Einstellungen ---------- */
 function renderSettings(){
-  $('fams').innerHTML=['navy','teal','sun','ocean','neon','race'].filter(k=>FAM[k]).map(k=>{const L=FAM[k].light,D=FAM[k].dark,half=h=>`<div style="background:${h.bg}"><i style="background:${h.con};box-shadow:inset 0 0 0 1px ${h.cLine}"></i><u style="background:${h.statBg};border-left:3px solid ${stripeOf(h)}"></u><b style="background:${h.acc}"></b><s style="background:${h.sig}"></s></div>`;
+  $('fams').innerHTML=['navy','teal','sun','ocean','neon','race'].filter(k=>FAM[k]).map(k=>{const L=FAM[k].light,D=FAM[k].dark,half=h=>`<div style="background:${h.bg}"><i style="background:linear-gradient(0deg,${h.statBg},color-mix(in srgb,${h.statBg} 82%,#fff))"></i><b style="background:${h.acc}"><s style="background:${h.sig}"></s></b></div>`;
     return`<button class="fam" data-fam="${k}" aria-pressed="${k===fam}"><div class="p">${half(L)}${half(D)}</div><span>${esc(t('F')[k])}</span></button>`}).join('');
   document.querySelectorAll('#tmode [data-tm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===tmode));
   document.querySelectorAll('#langs [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
@@ -759,12 +808,14 @@ const vMin=v=>v.ts?((v.te||Date.now())-v.ts)/60000:0;
 const gMin=v=>{const a=v.in||v.ts,b=v.out||v.te;return a&&b?(b-a)/60000:0};
 const tOf=ms=>ms?hm(ms):'';
 function clk(m){const h=Math.floor(m/60),mm=Math.floor(m%60),ss=Math.floor((m*60)%60);return h+':'+pad(mm)+':'+pad(ss)}
+const GOI={in:'<path d="M10 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8"/><path d="M4 12h11M11 8l4 4-4 4"/>',ts:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',te:'<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>',out:'<path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M10 12h10M16 8l4 4-4 4"/>'};
+function setGo(lab,k){$('go').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOI[k]||GOI.in}</svg><span>${esc(lab)}</span>`}
 function drawPlate(frac,active){
   const r=82,c=2*Math.PI*r,f=Math.min(frac,1);
-  $('plateSvg').innerHTML=`<defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--shA)"/><stop offset=".5" stop-color="var(--shB)"/><stop offset="1" stop-color="var(--shA)"/></linearGradient></defs><circle cx="100" cy="100" r="98" fill="var(--tint)"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--line)" stroke-width="16"/>
-  ${f>0.003?`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${active?'url(#sh)':'var(--mute)'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 100 100)"/>`:''}
+  $('plateSvg').innerHTML=`<defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ringC)"/><stop offset="1" stop-color="var(--ringC)" stop-opacity=".72"/></linearGradient><filter id="ps" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".12"/></filter></defs><circle cx="100" cy="100" r="96" fill="var(--card)" filter="url(#ps)"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--line)" stroke-width="16"/>
+  ${f>0.003?`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${active?'url(#sh)':'var(--ringC)'}" stroke-opacity="${active?1:.6}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 100 100)"/>`:''}
   <circle cx="100" cy="100" r="62" fill="var(--bg)"/><circle cx="100" cy="100" r="66" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
-  const hb=$('hbarFill');hb.style.width=(f*100)+'%';hb.style.background=active?'var(--sheen)':'var(--mute)';
+  const hb=$('hbarFill');hb.style.width=(f*100)+'%';hb.style.background='var(--ringC)';hb.style.opacity=active?1:.6;
 }
 function btnLabel(st){const B=t('B'),q=seq();return B[KEYS.indexOf(q[st])]}
 function tick(){
@@ -778,11 +829,11 @@ function tick(){
     if(k==='ts'&&v.in){$('clock').textContent=clk((Date.now()-v.in)/60000);$('since').textContent=t('inNoTr');drawPlate(0,true)}
     else if(k==='te'){const m=vMin(v);$('clock').textContent=clk(m);$('since').textContent=t('trSince')+' '+hm(v.ts);drawPlate(m/90,true)}
     else{const m=vMin(v);$('clock').textContent=dur(m);$('since').textContent=t('trDone');drawPlate(m/90,false)}
-    $('go').textContent=btnLabel(st);$('go').className='big '+(k==='te'?'stopb':'pri');
+    setGo(btnLabel(st),k);$('go').className='big '+(k==='te'?'stopb':'pri');
   }else{
     const tm=S.visits.filter(x=>fin(x)&&x.date===ymd(new Date())).reduce((a,x)=>a+vMin(x),0);
     $('clock').textContent=tm?dur(tm):'0:00';$('since').textContent=tm?t('today'):t('notIn');drawPlate(tm/90,false);
-    $('go').textContent=btnLabel(0);$('go').className='big pri';
+    setGo(btnLabel(0),seq()[0]);$('go').className='big pri';
   }
   $('undo').hidden=!v;
   const tv=v||S.visits.filter(x=>x.date===ymd(new Date())).sort((a,b)=>(b.in||b.ts)-(a.in||a.ts))[0];$('noteBtn').hidden=!tv;$('noteBtn').dataset.v=tv?tv.id:'';
@@ -804,7 +855,7 @@ function renderHeute(){
   document.querySelectorAll('#addVisit .four').forEach(el=>el.hidden=smode===2);
   const done=S.visits.filter(fin).sort((a,b)=>(b.in||b.ts)-(a.in||a.ts)),cur=openVisit();
   const wk=weekStart(new Date()),inWk=done.filter(v=>parseYmd(v.date)>=wk);
-  $('todayStats').innerHTML=`<div class="stat"><b>${inWk.length}</b><span>${esc(t('visitsWeek'))}</span></div><div class="stat"><b>${dur(inWk.reduce((a,v)=>a+vMin(v),0))}</b><span>${esc(t('timeWeek'))}</span></div>`;
+  $('todayStats').innerHTML=stat('cal',inWk.length,esc(t('visitsWeek')))+stat('clock',dur(inWk.reduce((a,v)=>a+vMin(v),0)),esc(t('timeWeek')));
   const row=v=>`<div class="item"><button class="t" data-ov="${esc(v.id)}" style="all:unset;flex:1;cursor:pointer;min-width:0"><strong>${dotsFor(v.date)}${esc(dLong(v.date))}${fin(v)?'':' · '+esc(t('running'))}</strong><div class="mute" style="font-size:14px;line-height:1.4">${esc(t('training'))} ${tOf(v.ts)||'–'} – ${tOf(v.te)||'–'}${v.note?' · ✎':''}${smode===4?`<div>${esc(t('atGym'))} ${dur(gMin(v))}</div>`:''}</div></button><b>${dur(vMin(v))}</b><button class="dots" data-mv="${esc(v.id)}" aria-label="${esc(t('more'))}">⋯</button>${menuFor===v.id?`<div class="menu"><button data-ov="${esc(v.id)}">${esc(t('open'))}</button><button data-ev="${esc(v.id)}">${esc(t('edit'))}</button><button class="danger" data-dv="${esc(v.id)}">${esc(t('del'))}</button></div>`:''}</div>`;
   const all=(cur?[cur]:[]).concat(done.slice(0,12));
   $('visits').innerHTML=all.length?all.map(row).join(''):`<div class="empty">${esc(t('noVisits'))}</div>`;
@@ -867,7 +918,7 @@ function renderKal(){
   $('mTitle').textContent=calM.toLocaleDateString(loc(),{month:'long',year:'numeric'});
   let cnt=0,tot=0;for(let i=1;i<=days;i++){const v=m[y+'-'+pad(mo+1)+'-'+pad(i)];if(v){cnt++;tot+=v}}
   $('cal').innerHTML=calGrid(calM);
-  $('calStats').innerHTML=`<div class="stat"><b>${dur(tot)}</b><span>${esc(t('totalTime'))}</span></div><div class="stat"><b>${cnt?dur(tot/cnt):'–'}</b><span>${esc(t('avgTd'))}</span></div><div class="stat"><b>${cnt}</b><span>${esc(t('daysMonth'))}</span></div>`;
+  $('calStats').innerHTML=stat('clock',dur(tot),esc(t('totalTime')))+stat('avg',cnt?dur(tot/cnt):'–',esc(t('avgTd')))+stat('cal',cnt,esc(t('daysMonth')));
   if(!selDay){$('dayDet').innerHTML='';return}
   const vs=S.visits.filter(v=>fin(v)&&v.date===selDay),lg=dayLogsHtml(selDay);
   $('dayDet').innerHTML=`<h3 style="margin:8px 0 8px">${esc(dLong(selDay))}</h3>`+(vs.length?`<div class="list" style="margin-bottom:8px">${vs.map(v=>`<div class="item" data-kv="${esc(v.id)}" style="cursor:pointer"><div class="t"><strong>${dotsFor(v.date)}${esc(t('training'))} ${tOf(v.ts)} – ${tOf(v.te)}</strong><div class="mute" style="font-size:13px">${esc(t('atGym'))} ${tOf(v.in)} – ${tOf(v.out)}${v.note?' · ✎':''}</div></div><b>${dur(vMin(v))}</b><button class="dots" data-mkv="${esc(v.id)}" aria-label="${esc(t('more'))}">⋯</button>${menuDay==='v:'+v.id?`<div class="menu"><button data-kv="${esc(v.id)}">${esc(t('open'))}</button><button data-ekv="${esc(v.id)}">${esc(t('edit'))}</button><button class="danger" data-dkv="${esc(v.id)}">${esc(t('del'))}</button></div>`:''}</div>`).join('')}</div>`:'')+lg+
@@ -957,7 +1008,8 @@ function renderSheet(){
   const e=S.exercises.find(x=>x.id===openEx);if(!e){closeSheet();return}
   const ms=measOf(e),src=imgSrc(e),sub=esc(t('G')[groupOf(e)])+' · '+esc(t('K')[kindOf(e)])+' · '+esc(t('M')[ms]);
   $('sHero').className='hero'+(src?' photo':'');
-  $('sHero').className='hero'+(src?' photo':' flat');$('sHero').innerHTML=(src?`<img src="${esc(src)}" alt="">`:'')+`<div class="nm">${esc(nameOf(e))}<small>${sub}</small></div>`;
+  $('sHero').className='hero flat';const mIc=GICON[targetOf(e)]||GICON[groupOf(e)],kIc=ICON[kindOf(e)];
+  $('sHero').innerHTML=`<div class="hav">${src?`<img src="${esc(src)}" alt=""><span class="bdg b2" title="${esc(t('G')[groupOf(e)])}">${mIc}</span>`:mIc}<span class="bdg" title="${esc(t('K')[kindOf(e)])}">${kIc}</span></div><div class="nm">${esc(nameOf(e))}<small>${sub}</small></div>`;
   $('sIcons').innerHTML=`<span title="${esc(t('G')[groupOf(e)])}">${GICON[targetOf(e)]||GICON[groupOf(e)]}</span><span title="${esc(t('K')[kindOf(e)])}">${ICON[kindOf(e)]}</span>`;
   setPh('sPhTh','sPhTx',src);
   if(!METRICS[ms].includes(sMetric))sMetric=METRICS[ms][0];
@@ -1068,7 +1120,7 @@ function renderFort(){
   const mx=Math.max(60,...wk.map(w=>w.m));
   $('wkBars').innerHTML=wk.map((w,i)=>`<div><span>${w.m?Math.round(w.m):''}</span><i class="${i===9?'cur':''}" style="height:${w.m/mx*100}%"></i><em>${w.a.getDate()}.${w.a.getMonth()+1}.</em></div>`).join('');
   const done=S.visits.filter(fin),tot=done.reduce((a,v)=>a+vMin(v),0);
-  $('allStats').innerHTML=`<div class="stat"><b>${Object.keys(byDay()).length}</b><span>${esc(t('daysTotal'))}</span></div><div class="stat"><b>${dur(tot)}</b><span>${esc(t('timeTotal'))}</span></div><div class="stat"><b>${done.length?dur(tot/done.length):'–'}</b><span>${esc(t('avgTr'))}</span></div>`;
+  $('allStats').innerHTML=stat('cal',`${Object.keys(byDay()).length}`,`${esc(t('daysTotal'))}`)+stat('clock',`${dur(tot)}`,`${esc(t('timeTotal'))}`)+stat('avg',`${done.length?dur(tot/done.length):'–'}`,`${esc(t('avgTr'))}`);
 }
 $('fx').onchange=()=>{fMetric=null;renderFort()};$('pSort').onchange=$('pFilter').onchange=$('bm').onchange=renderFort;
 $('fTog').onclick=e=>{const b=e.target.closest('[data-mt]');if(b){fMetric=b.dataset.mt;renderFort()}};
@@ -1122,7 +1174,7 @@ function renderPlans(){
   const tp=pinned()?null:plansToday()[0];
   $('todayHint').innerHTML=tp?`<button class="todayhint glass" data-run="${esc(tp.id)}" style="--pc:${pcol(tp)}"><span class="dot" style="background:${pcol(tp)}"></span><b>${esc(tp.id===pinId?t('pinned'):t('todayPlan'))}: ${esc(tp.name)}</b><span class="mute">${planDone(tp).join(' / ')} ✓</span></button>`:'';
   $('plList').innerHTML=S.plans.length?[...S.plans].sort((a,b)=>(b.id===pinId)-(a.id===pinId)||a.name.localeCompare(b.name,loc())).map(p=>{const[d,n]=planDone(p);
-    return`<div class="plrow" style="--pc:${pcol(p)}"><div class="t" data-run="${esc(p.id)}"><strong><span class="dot" style="background:${pcol(p)}"></span>${esc(p.name)}</strong>${p.id===pinId?'<span class="pr">'+esc(t('pinned'))+'</span>':''}<div class="mute" style="font-size:13px">${(p.days||[]).length?[...p.days].sort().map(i=>esc(wdName(i))).join(', ')+' · ':''}${n} ${esc(t('exN'))}${d?' · '+d+'/'+n+' ✓':''}</div></div><button class="pinb" data-pin="${esc(p.id)}" aria-pressed="${p.id===pinId}" aria-label="${esc(t('pin'))}">${PIN}</button><button class="dots" data-mpl="${esc(p.id)}" aria-label="${esc(t('more'))}">⋯</button>${menuPlan===p.id?`<div class="menu"><button data-run="${esc(p.id)}">${esc(t('open'))}</button><button data-pe="${esc(p.id)}">${esc(t('edit'))}</button><button class="danger" data-dpl="${esc(p.id)}">${esc(t('del'))}</button></div>`:''}</div>`}).join(''):`<div class="empty">${esc(t('noPlans'))}</div>`}
+    return`<div class="plrow" style="--pc:${pcol(p)};--sk:${skFor(pcol(p))}"><div class="t" data-run="${esc(p.id)}"><strong><span class="dot" style="background:${pcol(p)}"></span>${esc(p.name)}</strong>${p.id===pinId?'<span class="pr">'+esc(t('pinned'))+'</span>':''}<div class="mute" style="font-size:13px">${(p.days||[]).length?[...p.days].sort().map(i=>esc(wdName(i))).join(', ')+' · ':''}${n} ${esc(t('exN'))}${d?' · '+d+'/'+n+' ✓':''}</div></div><button class="pinb" data-pin="${esc(p.id)}" aria-pressed="${p.id===pinId}" aria-label="${esc(t('pin'))}">${PIN}</button><button class="dots" data-mpl="${esc(p.id)}" aria-label="${esc(t('more'))}">⋯</button>${menuPlan===p.id?`<div class="menu"><button data-run="${esc(p.id)}">${esc(t('open'))}</button><button data-pe="${esc(p.id)}">${esc(t('edit'))}</button><button class="danger" data-dpl="${esc(p.id)}">${esc(t('del'))}</button></div>`:''}</div>`}).join(''):`<div class="empty">${esc(t('noPlans'))}</div>`}
 let menuPlan=null;
 document.addEventListener('click',e=>{if(menuPlan&&e.target.isConnected&&!e.target.closest('#plList')){menuPlan=null;if(view==='plans')renderPlans()}});
 $('v-plans').onclick=e=>{const mp=e.target.closest('[data-mpl]');if(mp){menuPlan=menuPlan===mp.dataset.mpl?null:mp.dataset.mpl;renderPlans();return}
@@ -1164,7 +1216,7 @@ function renderPinBar(){const p=pinned();$('pinBar').hidden=!p;if(p){const[d,n]=
 
 /* ---------- Navigation ---------- */
 const VT={heute:'stamp',kal:'cal',plans:'plans',ueb:'ex',fort:'prog'};
-function render(){$('hTitle').textContent=t(VT[view]);updPause();document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-label',t(VT[b.dataset.v])));purgeTrash();if(!$('trashSheet').hidden)renderTrash();if(!$('settings').hidden)renderSettings();renderPinBar();renderBk();if(view==='heute'){tick();renderHeute()}if(view==='kal')renderKal();if(view==='plans')renderPlans();if(view==='ueb')renderUeb();if(view==='fort')renderFort();if(openEx)renderSheet();if(openV)renderVisitSheet();if(runId)renderRun();if(!$('profSheet').hidden)renderProfile();if(editPlan&&!$('pSheet').hidden)renderPlanEx();updPause()}
+function render(){$('hTitle').textContent=t(VT[view]);updPause();document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-label',t(VT[b.dataset.v])));document.querySelectorAll('.xbtn').forEach(b=>b.setAttribute('aria-label',t('close')));purgeTrash();if(!$('trashSheet').hidden)renderTrash();if(!$('settings').hidden)renderSettings();renderPinBar();renderBk();if(view==='heute'){tick();renderHeute()}if(view==='kal')renderKal();if(view==='plans')renderPlans();if(view==='ueb')renderUeb();if(view==='fort')renderFort();if(openEx)renderSheet();if(openV)renderVisitSheet();if(runId)renderRun();if(!$('profSheet').hidden)renderProfile();if(editPlan&&!$('pSheet').hidden)renderPlanEx();updPause()}
 let vstack=['heute'];
 function show(v,fromBack){if(!fromBack&&v!==view){vstack=vstack.filter(x=>x!==v);vstack.push(v)}if(v==='kal'&&view!=='kal'){selDay=ymd(new Date());calM=new Date();calM.setDate(1)}view=v;menuFor=null;menuDay=null;menuPlan=null;for(const s of Object.keys(VT)){const e=$('v-'+s);e.hidden=s!==v;if(s!==v)e.style.animation=''}document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));render();$('sc').scrollTop=0}
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
@@ -1216,6 +1268,21 @@ function swapFrom(newId){let any=false;for(const[id,close,reopen]of LAYERS){if(i
 for(const[btn,id]of[['sClose','sheet'],['vClose','vSheet'],['runClose','runSheet'],['profClose','profSheet'],['setClose','settings'],['trashClose','trashSheet'],['plClose','pSheet'],['plCancel','pSheet']])$(btn).addEventListener('click',()=>afterClose(id));
 for(const id of['sheet','vSheet','runSheet','profSheet','settings','pSheet','trashSheet'])$(id).addEventListener('click',e=>{if(e.target.id===id)afterClose(id)});
 $('plForm').addEventListener('submit',()=>setTimeout(()=>{if($('pSheet').hidden)afterClose('pSheet')},0));
+/* Tipp neben ein offenes Menü schließt nur das Menü */
+let lpUntil=0;
+document.addEventListener('click',e=>{if(!e.isTrusted||Date.now()<lpUntil)return;if(!(menuFor||menuLog||menuDay||menuPlan))return;if(e.target.closest('.menu'))return;
+  e.stopPropagation();e.preventDefault();menuFor=null;menuLog=null;menuDay=null;menuPlan=null;renderHeute();if(openEx&&!$('sheet').hidden)renderSheet();rerenderDay();renderPlans()},true);
+/* Gedrückt halten öffnet das Menü einer Kachel (statt ⋯) */
+let pushGuard=()=>{};
+{let lp=null,supUntil=0;
+ const rowOf=t=>{const r=t.closest('.item,.plrow');if(!r||t.closest('.menu,input,select,textarea,.pinb,[data-pin],.ok'))return null;const d=r.querySelector(':scope>.dots');return d?{r,d}:null};
+ const fire=o=>{supUntil=Date.now()+600;lpUntil=supUntil;try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}pushGuard();o.d.click()};
+ document.addEventListener('touchstart',e=>{lp=null;if(e.touches.length!==1)return;const o=rowOf(e.target);if(!o)return;const p=e.touches[0];lp={o,x:p.clientX,y:p.clientY,fired:false,tm:setTimeout(()=>{if(lp){lp.fired=true;fire(o)}},450)}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!lp)return;const p=e.touches[0];if(Math.abs(p.clientX-lp.x)>10||Math.abs(p.clientY-lp.y)>10){clearTimeout(lp.tm);lp=null}},{passive:true});
+ document.addEventListener('touchend',e=>{if(!lp)return;clearTimeout(lp.tm);if(lp.fired&&e.cancelable)e.preventDefault();lp=null},{passive:false});
+ document.addEventListener('touchcancel',()=>{if(lp){clearTimeout(lp.tm);lp=null}},{passive:true});
+ document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<supUntil&&!e.target.closest('.menu')){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{const o=rowOf(e.target);if(!o)return;e.preventDefault();if(Date.now()>supUntil)fire(o)})}
 /* Fenster nach unten wegziehen (nur wenn ganz oben) */
 {const CLOSE={exNewSheet:'exNewClose',sheet:'sClose',vSheet:'vClose',runSheet:'runClose',profSheet:'profClose',settings:'setClose',pSheet:'plClose',trashSheet:'trashClose'};
  let d=null;
@@ -1245,6 +1312,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
 if(!window.claude&&window.history&&history.pushState){
   /* Chrome überspringt Verlaufseinträge, die ohne Antippen angelegt wurden. Darum Einträge nur beim Antippen anlegen. */
   let hpos=0,exiting=0;
+  pushGuard=()=>{if(hpos<30){hpos++;try{history.pushState({tb:'g',i:hpos},'')}catch(e){hpos--}}};
   try{history.replaceState({tb:'root',i:0},'')}catch(e){}
   document.addEventListener('click',e=>{if(!e.isTrusted)return;if(hpos<30){hpos++;try{history.pushState({tb:'g',i:hpos},'')}catch(e){hpos--}}},true);
   addEventListener('popstate',e=>{const i=(e.state&&e.state.i)||0;hpos=i;
