@@ -181,7 +181,7 @@ button:active{transform:scale(.97)}
 .day.pad{visibility:hidden}
 </style>
 <section id="v-kal" class="view" hidden>
-  <div class="calhead"><button class="gear glass" id="prevM" aria-label="‹">‹</button><h2 id="mTitle" style="margin:0"></h2><button class="gear glass" id="nextM" aria-label="›">›</button></div>
+  <div class="calhead"><button class="gear glass" id="prevM" aria-label="‹"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><h2 id="mTitle" style="margin:0"></h2><button class="gear glass" id="nextM" aria-label="›"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
   <div class="calwrap" id="calwrap"><div class="cal" id="cal"></div></div>
   <div class="stats" id="calStats"></div>
   <div id="dayDet"></div>
@@ -736,6 +736,17 @@ select:focus,select:focus-visible{outline-offset:-1px}
 
 /* ---- Runde 44 ---- */
 .minor{flex-direction:column;align-items:center}
+
+/* ---- Runde 45 ---- */
+#prevM svg,#nextM svg{display:block;margin:auto}
+.ex::after{width:8px;height:8px}
+#plNew,#newEx,#bOpen,[data-add].pri{border-radius:999px}
+.item,.plrow{padding-left:14px}
+.st b,.pc .v b{font-size:22px}
+.sortsel,.fsel{height:44px;min-height:44px}
+
+/* ---- Runde 46 ---- */
+.plate .c,.plate .tmov{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style>
 <button class="pill" id="pill" hidden></button>
 <div id="pdock" hidden><div id="pdOpts" hidden></div><button id="pdMain" type="button"><i id="pdFill"></i><span class="lay"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="pdT"></span></span><span class="ptm pdR"></span></span><span class="lay ov" id="pdOv"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="pdT"></span></span><span class="ptm pdR"></span></span></button></div>
