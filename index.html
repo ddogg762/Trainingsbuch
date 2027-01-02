@@ -874,6 +874,13 @@ body[data-am=food] #settings .fitOnly{display:none}
 .fdpor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;align-items:center}
 .fdpor .nv b{font-size:16px}
 #modeBtn.hdtm{font:800 14px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--tmTx)}
+/* ---- Runde 57 ---- */
+.qwrap{position:relative}
+.qwrap input{padding-right:84px}
+#naHint{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--mute);pointer-events:none;white-space:nowrap}
+.nasave{width:100%;min-height:48px;margin-top:12px;border-radius:999px}
+#naAmt .seg{margin-top:2px}
+.nahero .nk{display:block;font-size:13px;font-weight:700;color:var(--accTx)}
 </style>
 <button class="pill" id="pill" hidden></button>
 <div id="pdock" hidden><div id="pdOpts" hidden></div><button id="pdMain" type="button"><i id="pdFill"></i><span class="lay"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="pdT"></span></span><span class="ptm pdR"></span></span><span class="lay ov" id="pdOv"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="pdT"></span></span><span class="ptm pdR"></span></span></button></div>
@@ -896,16 +903,18 @@ body[data-am=food] #settings .fitOnly{display:none}
     <button class="pri glow nanew" id="naNew" type="button"><span data-t="nNewBtn"></span></button>
     <div id="naItems"></div>
   </div>
-  <form id="naAmt" autocomplete="off" hidden>
+</div></div>
+<div class="sheet" id="nAmtSheet" hidden><div>
+  <div class="toprow hd"><h3 id="naAmtTitle"></h3><span class="hr"><button class="xbtn" id="naAmtClose" type="button" aria-label="×"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <form id="naAmt" autocomplete="off">
     <div class="nahero" id="naHero"></div>
     <div class="row">
       <div><label for="naMeal" data-t="nMeal"></label><select id="naMeal"></select></div>
-      <div><label for="naQty" id="naQtyL" data-t="nAmount"></label><input id="naQty" type="text" inputmode="decimal" autocomplete="off" required></div>
+      <div><label for="naQty" id="naQtyL" data-t="nAmount"></label><div class="qwrap"><input id="naQty" type="text" inputmode="decimal" autocomplete="off" required><span id="naHint"></span></div></div>
     </div>
     <div class="seg" id="naUnit" hidden></div>
-    <p class="mute" id="naHint" style="font-size:13px;margin:6px 0 0"></p>
+    <button class="pri glow nasave" type="submit" id="naSave"></button>
     <div class="nprev" id="naPrev"></div>
-    <div class="actrow"><button class="pri" type="submit" id="naSave"></button><button type="button" class="x mb" id="naBack" data-t="nBack"></button></div>
   </form>
 </div></div>
 <!-- Ernährung: Lebensmittel-Ansicht -->
@@ -1876,7 +1885,7 @@ function render(){hideTips();$('hTitle').textContent=t(VT[view]);updPause();docu
 let vstack=['heute'];
 function show(v,fromBack){setTimeout(()=>updPause(),0);if(!fromBack&&v!==view){vstack=vstack.filter(x=>x!==v);vstack.push(v)}if(v==='kal'&&view!=='kal'){selDay=ymd(new Date());calM=new Date();calM.setDate(1)}view=v;menuFor=null;menuDay=null;menuPlan=null;menuN=null;nfMenu=null;for(const s of Object.keys(VT)){const e=$('v-'+s);e.hidden=s!==v;if(s!==v)e.style.animation=''}document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));syncMode();render();$('sc').scrollTop=0}
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openEx)closeSheet();for(const s of['settings','vSheet','pSheet','runSheet','profSheet','nAddSheet','nFoodSheet','nGoalSheet','nCopySheet','nDetSheet','bSheet','hSheet'])$(s).hidden=true;nAdd=null;nCopy=null;nDet=null;openV=null;runId=null;editPlan=null}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openEx)closeSheet();for(const s of['settings','vSheet','pSheet','runSheet','profSheet','nAddSheet','nAmtSheet','nFoodSheet','nGoalSheet','nCopySheet','nDetSheet','bSheet','hSheet'])$(s).hidden=true;nAdd=null;nCopy=null;nDet=null;openV=null;runId=null;editPlan=null}});
 setInterval(()=>{if(view==='heute')tick();updPause();if(P.over&&Date.now()-P.over>2000){P.over=0;updPause()}if(P.over&&Date.now()-P.over>2000)P.over=0},500);
 /* Hintergrund fest, solange ein Fenster offen ist */
 {let y0=0,locked=false;const upd=()=>{const on=[...document.querySelectorAll('.sheet')].some(x=>!x.hidden);if(on===locked)return;locked=on;const b=document.body;
@@ -1949,9 +1958,12 @@ const nFoodRow=(f,attr)=>`<div class="item nrow nf" ${attr}="${esc(f.id)}">${ncI
 function openNAdd(meal,editId){swapFrom('nAddSheet');
   if(editId){const e=S.meals.find(x=>x.id===editId);if(!e)return;const f=nFindFood(e.fid)||{id:e.fid,name:e.name,cat:e.cat,...e.n,pn:e.pn,pk:e.pk,pg:e.pc?e.g/e.pc:0};nAdd={meal:e.meal,date:e.date,edit:e,food:f,unit:e.pc&&e.pn?'p':'g'}}
   else nAdd={meal,date:nDate,edit:null,food:null,unit:'g'};
+  if(nAdd.edit){$('nAmtSheet').hidden=false;renderNAdd();$('nAmtSheet').firstElementChild.scrollTop=0;return}
   $('nAddSheet').hidden=false;$('naQ').value='';renderNAdd();$('nAddSheet').firstElementChild.scrollTop=0}
+function openAmt(){$('nAddSheet').hidden=true;$('nAmtSheet').hidden=false;renderNAdd();$('nAmtSheet').firstElementChild.scrollTop=0;setTimeout(()=>{$('naQty').focus();$('naQty').select()},60)}
+function closeAmt(){$('nAmtSheet').hidden=true;if(nAdd&&!nAdd.edit){nAdd.food=null;$('nAddSheet').hidden=false;renderNAdd()}else{nAdd=null;afterClose('nAddSheet')}}
 function renderNAdd(){if(!nAdd)return;const mi=NMEALS.indexOf(nAdd.meal);
-  if(!nAdd.food){$('naTitle').textContent=t('nMeals')[mi]+' · '+t('nAddBtn');$('naList').hidden=false;$('naAmt').hidden=true;
+  if(!nAdd.food){$('naTitle').textContent=t('nMeals')[mi]+' · '+t('nAddBtn');
     const q=nNorm($('naQ').value.trim()),all=[...S.foods].sort((a,b)=>a.name.localeCompare(b.name,loc()));let h='';const L=a=>'<div class="list">'+a.map(f=>nFoodRow(f,'data-pf')).join('')+'</div>';
     if(q){const own=nSearch(all,q,f=>nNorm(f.name)),db=nSearch(blsLoad(),q,f=>f._n),dbs=db.slice(0,40);
       if(own.length)h+=`<h4 class="nh4">${esc(t('nOwnHead'))}</h4>`+L(own);
@@ -1959,30 +1971,30 @@ function renderNAdd(){if(!nAdd)return;const mi=NMEALS.indexOf(nAdd.meal);
       if(!own.length&&!dbs.length)h=`<div class="empty">${esc(t('nNoMatch'))}</div>`}
     else{const rc=nRecent();if(rc.length)h+=`<h4 class="nh4">${esc(t('nRecent'))}</h4>`+L(rc);if(all.length)h+=`<h4 class="nh4">${esc(t('nOwnHead'))}</h4>`+L(all);h+=`<p class="mute ndbnote">${esc(t('nDbHint'))}</p>`}
     $('naItems').innerHTML=h;return}
-  const f=nAdd.food,hasP=+f.pg>0&&f.pn;$('naTitle').textContent=nAdd.edit?t('nEditEntry'):t('nMeals')[mi]+' · '+t('nAddBtn');$('naList').hidden=true;$('naAmt').hidden=false;
+  const f=nAdd.food,hasP=+f.pg>0&&f.pn;$('naAmtTitle').textContent=nAdd.edit?t('nEditEntry'):t('nMeals')[mi]+' · '+t('nAddBtn');
   $('naHero').innerHTML=`${ncIcon(f.cat)}<div><strong>${esc(f.name)}</strong>${nSub(f)}</div>`;
   $('naMeal').innerHTML=NMEALS.map((m,i)=>`<option value="${m}">${esc(t('nMeals')[i])}</option>`).join('');$('naMeal').value=nAdd.meal;
   if(!hasP)nAdd.unit='g';$('naUnit').hidden=!hasP;$('naUnit').style.setProperty('--n',2);
-  $('naUnit').innerHTML=hasP?`<button type="button" data-nu="g" aria-pressed="${nAdd.unit==='g'}">${esc(t('nGrams'))}</button><button type="button" data-nu="p" aria-pressed="${nAdd.unit==='p'}">${esc(nPn(f))}</button>`:'';
+  $('naUnit').innerHTML=hasP?`<button type="button" data-nu="g" aria-pressed="${nAdd.unit==='g'}">${esc(t('nGrams'))}</button><button type="button" data-nu="p" aria-pressed="${nAdd.unit==='p'}">${esc(nPn(f))} · ${kg(f.pg)} g</button>`:'';
   $('naQtyL').textContent=nAdd.unit==='p'?t('nCount'):t('nAmount')+' (g)';
   if(nAdd.init!==f.id+nAdd.unit){nAdd.init=f.id+nAdd.unit;const e=nAdd.edit;$('naQty').value=nIn(e&&e.fid===f.id?(nAdd.unit==='p'?(e.pc||Math.round(e.g/f.pg*100)/100):e.g):(nAdd.unit==='p'?1:(hasP?f.pg:100)))}
-  $('naSave').textContent=nAdd.edit?t('save'):t('nAddBtn');$('naBack').hidden=!!nAdd.edit;nPrev()}
+  $('naSave').textContent=nAdd.edit?t('save'):t('nAddBtn');nPrev()}
 function nGrams(){const q=nNum(($('naQty').value))||0,f=nAdd.food;return nAdd.unit==='p'?q*(+f.pg||0):q}
-function nPrev(){if(!nAdd||!nAdd.food)return;const g=nGrams(),v=nVals(nAdd.food,g);$('naHint').textContent=nAdd.unit==='p'&&g?'≈ '+kg(g)+' g':'';
+function nPrev(){if(!nAdd||!nAdd.food)return;const g=nGrams(),v=nVals(nAdd.food,g);$('naHint').textContent=nAdd.unit==='p'&&g?'= '+kg(g)+' g':'';
   $('naPrev').innerHTML=NK.map(k=>`<div class="nv${NSUB[k]?' sub':''}"><span>${esc(nLblS(k))}</span><b>${nFmt(k,v[k])} ${nUnit(k)}</b></div>`).join('')}
 $('naQ').oninput=()=>renderNAdd();
 $('naQty').oninput=nPrev;
 $('naUnit').onclick=e=>{const b=e.target.closest('[data-nu]');if(!b||!nAdd)return;const g=nGrams();nAdd.unit=b.dataset.nu;nAdd.init=nAdd.food.id+nAdd.unit;$('naQty').value=nIn(nAdd.unit==='p'?Math.round(g/(+nAdd.food.pg||1)*100)/100:Math.round(g*10)/10);renderNAdd()};
-$('naItems').onclick=e=>{const r=e.target.closest('[data-pf]');if(!r)return;const f=nFindFood(r.dataset.pf);if(!f)return;nAdd.food=f;nAdd.unit=+f.pg>0&&f.pn?'p':'g';nAdd.init=null;renderNAdd();$('nAddSheet').firstElementChild.scrollTop=0;setTimeout(()=>{$('naQty').focus();$('naQty').select()},60)};
-$('naBack').onclick=()=>{nAdd.food=null;renderNAdd()};
-$('naNew').onclick=()=>{const keep=nAdd;openNFood(null,f=>{nAdd=keep;if(f){nAdd.food=f;nAdd.unit=+f.pg>0&&f.pn?'p':'g';nAdd.init=null}openNAddKeep()})};
+$('naItems').onclick=e=>{const r=e.target.closest('[data-pf]');if(!r)return;const f=nFindFood(r.dataset.pf);if(!f)return;nAdd.food=f;nAdd.unit=+f.pg>0&&f.pn?'p':'g';nAdd.init=null;openAmt()};
+$('naNew').onclick=()=>{const keep=nAdd;openNFood(null,f=>{nAdd=keep;if(f){nAdd.food=f;nAdd.unit=+f.pg>0&&f.pn?'p':'g';nAdd.init=null;swapFrom('nAmtSheet');openAmt()}else openNAddKeep()})};
 function openNAddKeep(){swapFrom('nAddSheet');$('nAddSheet').hidden=false;renderNAdd()}
 $('naAmt').onsubmit=e=>{e.preventDefault();const f=nAdd.food,g=Math.round(nGrams()*10)/10;if(!(g>0))return;
   const n={};for(const k of NK)n[k]=+f[k]||0;const r={date:nAdd.date,meal:$('naMeal').value,fid:f.id,name:f.name,cat:f.cat,g,n,ts:nAdd.edit?nAdd.edit.ts:Date.now()};
   if(nAdd.unit==='p'){r.pc=Math.round(g/(+f.pg)*100)/100;r.pn=nPn(f);if(f.pk)r.pk=f.pk}
   put('meals',nAdd.edit?nAdd.edit.id:uid(),r);toast(nAdd.edit?t('nSaved'):t('nAdded'));closeNAdd()};
-function closeNAdd(){$('nAddSheet').hidden=true;nAdd=null;afterClose('nAddSheet')}
+function closeNAdd(){$('nAddSheet').hidden=true;$('nAmtSheet').hidden=true;nAdd=null;afterClose('nAddSheet')}
 $('naClose').onclick=closeNAdd;$('nAddSheet').addEventListener('click',e=>{if(e.target.id==='nAddSheet')closeNAdd()});
+$('naAmtClose').onclick=closeAmt;$('nAmtSheet').addEventListener('click',e=>{if(e.target.id==='nAmtSheet')closeAmt()});
 /* Lebensmittel anlegen / bearbeiten */
 function nNutFields(box,pre,vals,withUnit){box.innerHTML=NK.map(k=>`<div class="${NSUB[k]?'sub':''}"><label for="${pre}${k}">${esc(nLbl(k))} (${nUnit(k)})</label><input id="${pre}${k}" type="text" inputmode="decimal" autocomplete="off"${withUnit&&!NSUB[k]&&k!=='fib'&&k!=='salt'?' required':''} value="${vals&&vals[k]!=null&&vals[k]!==''?esc(nIn(vals[k])):''}"></div>`).join('')}
 function openNFood(id,ret){nFoodEdit=id?S.foods.find(x=>x.id===id):null;nFoodRet=ret||null;if(!ret)swapFrom('nFoodSheet');else $('nAddSheet').hidden=true;
@@ -2118,7 +2130,7 @@ $('nmSugg').onclick=e=>{const b=e.target.closest('[data-nb]');if(!b)return;const
  addEventListener('touchcancel',()=>{swOff();if(g){if(g.raf)cancelAnimationFrame(g.raf);if(g.el){g.el.style.transform='';g.el.style.opacity='';g.el.style.willChange=''}if(g.gh){g.gh.prev.remove();g.gh.next.remove()}}g=null},{passive:true})}
 /* Fenster tauschen: das vordere schließt sich, Zurück öffnet es wieder */
 const LAYERS=[['trashSheet',()=>{$('trashSheet').hidden=true},()=>()=>{}],['settings',()=>{$('settings').hidden=true},()=>()=>{$('settings').hidden=false}],['profSheet',()=>{$('profSheet').hidden=true},()=>()=>openProfile()],['pSheet',()=>closePlanEd(),()=>null],['runSheet',()=>{$('runSheet').hidden=true;runId=null},()=>{const id=runId;return()=>openRun(id)}],['vSheet',()=>{$('vSheet').hidden=true;openV=null},()=>{const id=openV,st=$('vSheet').firstElementChild.scrollTop;return()=>{openVisitSheet(id);$('vSheet').firstElementChild.scrollTop=st}}],['sheet',()=>closeSheet(),()=>{const id=openEx,st=$('sheet').firstElementChild.scrollTop;return()=>{openSheet(id);$('sheet').firstElementChild.scrollTop=st}}]];
-LAYERS.push(['nAddSheet',()=>{$('nAddSheet').hidden=true},()=>{const st=nAdd;return st?()=>{nAdd=st;$('nAddSheet').hidden=false;renderNAdd()}:null}],['nFoodSheet',()=>{$('nFoodSheet').hidden=true},()=>{if(nFoodRet)return null;const id=nFoodEdit&&nFoodEdit.id;return()=>openNFood(id)}],['bSheet',()=>{$('bSheet').hidden=true},()=>null],['nDetSheet',()=>{$('nDetSheet').hidden=true},()=>{const id=nDet;return id?()=>openNDet(id):null}],['hSheet',()=>{$('hSheet').hidden=true},()=>null],['nGoalSheet',()=>{$('nGoalSheet').hidden=true},()=>null],['nCopySheet',()=>{$('nCopySheet').hidden=true},()=>null]);
+LAYERS.push(['nAmtSheet',()=>{$('nAmtSheet').hidden=true},()=>{const st=nAdd;return st?()=>{nAdd=st;$('nAmtSheet').hidden=false;renderNAdd()}:null}],['nAddSheet',()=>{$('nAddSheet').hidden=true},()=>{const st=nAdd;return st?()=>{nAdd=st;$('nAddSheet').hidden=false;renderNAdd()}:null}],['nFoodSheet',()=>{$('nFoodSheet').hidden=true},()=>{if(nFoodRet)return null;const id=nFoodEdit&&nFoodEdit.id;return()=>openNFood(id)}],['bSheet',()=>{$('bSheet').hidden=true},()=>null],['nDetSheet',()=>{$('nDetSheet').hidden=true},()=>{const id=nDet;return id?()=>openNDet(id):null}],['hSheet',()=>{$('hSheet').hidden=true},()=>null],['nGoalSheet',()=>{$('nGoalSheet').hidden=true},()=>null],['nCopySheet',()=>{$('nCopySheet').hidden=true},()=>null]);
 const layerKey=id=>id==='vSheet'?'v:'+openV:id==='sheet'?'s:'+openEx:id==='runSheet'?'r:'+runId:id;
 const retStack=[];
 let reopening=false;
@@ -2144,7 +2156,7 @@ let pushGuard=()=>{};
  document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<supUntil&&!e.target.closest('.menu')){e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{const o=rowOf(e.target);if(!o)return;e.preventDefault();if(Date.now()>supUntil)fire(o)})}
 /* Fenster nach unten wegziehen (nur wenn ganz oben) */
-{const CLOSE={logSheet:'lClose',exEditSheet:'eClose',avSheet:'avClose',exNewSheet:'exNewClose',sheet:'sClose',vSheet:'vClose',runSheet:'runClose',profSheet:'profClose',settings:'setClose',pSheet:'plClose',trashSheet:'trashClose',nAddSheet:'naClose',nFoodSheet:'nfClose',nGoalSheet:'ngClose',nCopySheet:'ncClose',nDetSheet:'fdClose',bSheet:'bClose',hSheet:'hClose'};
+{const CLOSE={logSheet:'lClose',exEditSheet:'eClose',avSheet:'avClose',exNewSheet:'exNewClose',sheet:'sClose',vSheet:'vClose',runSheet:'runClose',profSheet:'profClose',settings:'setClose',pSheet:'plClose',trashSheet:'trashClose',nAddSheet:'naClose',nAmtSheet:'naAmtClose',nFoodSheet:'nfClose',nGoalSheet:'ngClose',nCopySheet:'ncClose',nDetSheet:'fdClose',bSheet:'bClose',hSheet:'hClose'};
  let d=null;
  document.addEventListener('touchstart',e=>{d=null;if(e.touches.length!==1)return;const sh=e.target.closest('.sheet');if(!sh||!CLOSE[sh.id])return;const box=sh.firstElementChild;
    if(!box.contains(e.target)||box.scrollTop>0||e.target.closest('.menu,.bars,canvas,svg.chart,input[type=range]'))return;{const ta=e.target.closest('textarea');if(ta&&ta.scrollHeight>ta.clientHeight+2)return}d={sh,box,y:e.touches[0].clientY,x:e.touches[0].clientX,t:Date.now(),dy:0,on:false}},{passive:true});
@@ -2168,6 +2180,7 @@ function backStep(){
   if(menuN){menuN=null;renderNHeute();return true}
   if(nfMenu){nfMenu=null;renderNFood();return true}
   if(!$('nFoodSheet').hidden){closeNFood();return true}
+  if(!$('nAmtSheet').hidden){closeAmt();return true}
   if(pdOpen){pdOpen=false;updPause();return true}
   if(!$('logSheet').hidden){$('lClose').click();return true}
   if(!$('exEditSheet').hidden){$('exEditSheet').hidden=true;return true}
